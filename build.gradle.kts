@@ -56,7 +56,7 @@ fun getKernelPatchHash(): String {
     System.getProperty("kpHash")?.let { return it }
     val version = extra.get("kernelPatchVersion") as String
     return try {
-        exec("git ls-remote https://github.com/bmax121/KernelPatch.git refs/tags/$version | " +
+        exec("git ls-remote https://github.com/VastCoreOS3/KernelPatch_0.13.8.git refs/tags/$version | " +
             "awk '{print substr(\$1,1,7)}'")
     } catch (_: Exception) {
         "unknown"
