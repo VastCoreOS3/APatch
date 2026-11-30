@@ -6,7 +6,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -65,7 +68,6 @@ import me.bmax.apatch.ui.theme.rememberBlurBackdrop
 import me.bmax.apatch.ui.theme.withBackdrop
 import me.bmax.apatch.util.Version.getManagerVersion
 import me.bmax.apatch.util.installJailbreak
-import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownEntry
 import top.yukonga.miuix.kmp.basic.DropdownItem
@@ -250,6 +252,8 @@ private fun InfoCard(state: HomeUiState) {
         else -> stringResource(R.string.home_selinux_status_unknown)
     }
 
+    val iconTint = colorScheme.secondaryContainer
+
     @Composable
     fun InfoRow(
         title: String,
@@ -258,8 +262,13 @@ private fun InfoCard(state: HomeUiState) {
         icon: @Composable () -> Unit
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            icon()
-            Spacer(Modifier.width(16.dp))
+            Box(
+                modifier = Modifier.width(40.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                icon()
+            }
+            Spacer(Modifier.width(12.dp))
             Column {
                 Text(
                     text = title,
@@ -290,7 +299,7 @@ private fun InfoCard(state: HomeUiState) {
                         Icon(
                             imageVector = Icons.Filled.Tag,
                             contentDescription = null,
-                            tint = colorScheme.primary,
+                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -303,7 +312,7 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.PhoneAndroid,
                         contentDescription = null,
-                        tint = colorScheme.primary,
+                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -315,7 +324,7 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Memory,
                         contentDescription = null,
-                        tint = colorScheme.primary,
+                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -327,7 +336,7 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Android,
                         contentDescription = null,
-                        tint = colorScheme.primary,
+                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -339,7 +348,7 @@ private fun InfoCard(state: HomeUiState) {
                     Image(
                         painter = painterResource(R.drawable.ic_fingerprint_24dp),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(colorScheme.primary),
+                        colorFilter = ColorFilter.tint(iconTint),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -352,7 +361,7 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Security,
                         contentDescription = null,
-                        tint = colorScheme.primary,
+                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -405,19 +414,44 @@ fun LearnMoreCard() {
     Card(
         modifier = Modifier.fillMaxWidth()
     ) {
-        BasicComponent(
-            title = stringResource(R.string.home_learn_apatch),
-            summary = stringResource(R.string.home_click_to_learn_apatch),
-            endActions = {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { uriHandler.openUri(url) }
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier.width(40.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
-                    imageVector = MiuixIcons.Link,
-                    tint = colorScheme.onSurface,
-                    contentDescription = null
+                    imageVector = Icons.Filled.Info,
+                    contentDescription = null,
+                    tint = colorScheme.secondaryContainer,
+                    modifier = Modifier.size(20.dp)
                 )
-            },
-            onClick = {
-                uriHandler.openUri(url)
-            },
-        )
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.home_learn_apatch),
+                    fontSize = MiuixTheme.textStyles.headline1.fontSize,
+                    fontWeight = FontWeight.Medium,
+                    color = colorScheme.onSurface
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = stringResource(R.string.home_click_to_learn_apatch),
+                    fontSize = MiuixTheme.textStyles.body2.fontSize,
+                    color = colorScheme.onSurfaceVariantSummary
+                )
+            }
+            Icon(
+                imageVector = MiuixIcons.Link,
+                tint = colorScheme.onSurface,
+                contentDescription = null
+            )
+        }
     }
 }
