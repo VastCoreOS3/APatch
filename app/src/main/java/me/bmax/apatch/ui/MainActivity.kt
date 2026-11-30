@@ -15,7 +15,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -76,24 +75,6 @@ class MainActivity : ComponentActivity() {
             val prefs = context.getSharedPreferences("config", MODE_PRIVATE)
             var colorMode by remember { mutableIntStateOf(prefs.getInt("color_mode", 0)) }
             var keyColorInt by remember { mutableIntStateOf(prefs.getInt("key_color", 0)) }
-            var paletteStyle by remember {
-                mutableStateOf(
-                    prefs.getString(
-                        "palette_style",
-                        "TonalSpot"
-                    ) ?: "TonalSpot"
-                )
-            }
-            var colorSpec by remember {
-                mutableStateOf(
-                    prefs.getString("color_spec", "SPEC_2025") ?: "SPEC_2025"
-                )
-            }
-            var uiMode by remember {
-                mutableStateOf(
-                    prefs.getString("ui_mode", "miuix") ?: "miuix"
-                )
-            }
             val keyColor =
                 remember(keyColorInt) { if (keyColorInt == 0) null else Color(keyColorInt) }
 
@@ -122,13 +103,6 @@ class MainActivity : ComponentActivity() {
                     when (key) {
                         "color_mode" -> colorMode = prefs.getInt("color_mode", 0)
                         "key_color" -> keyColorInt = prefs.getInt("key_color", 0)
-                        "palette_style" -> paletteStyle =
-                            prefs.getString("palette_style", "TonalSpot") ?: "TonalSpot"
-
-                        "color_spec" -> colorSpec =
-                            prefs.getString("color_spec", "SPEC_2025") ?: "SPEC_2025"
-
-                        "ui_mode" -> uiMode = prefs.getString("ui_mode", "miuix") ?: "miuix"
                     }
                 }
                 prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -144,11 +118,8 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(LocalDensity provides scaledDensity) {
                 APatchAppTheme(
                     settings = AppThemeSettings(
-                        uiMode = UiMode.fromValue(uiMode),
                         colorMode = colorMode,
                         keyColor = keyColor,
-                        paletteStyle = paletteStyle,
-                        colorSpec = colorSpec,
                     )
                 ) {
                     CompositionLocalProvider(LocalNavigator provides navigator) {
