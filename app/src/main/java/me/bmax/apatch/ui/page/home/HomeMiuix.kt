@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -39,7 +37,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -79,8 +76,6 @@ import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TopAppBar
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Link
 import top.yukonga.miuix.kmp.menu.OverlayIconDropdownMenu
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
@@ -168,7 +163,6 @@ fun HomeScreenMiuix(
                         UpdateCard(uiState)
                     }
                     InfoCard(uiState)
-                    LearnMoreCard()
                 }
                 Spacer(Modifier.height(bottomPadding))
             }
@@ -252,8 +246,6 @@ private fun InfoCard(state: HomeUiState) {
         else -> stringResource(R.string.home_selinux_status_unknown)
     }
 
-    val iconTint = colorScheme.secondaryContainer
-
     @Composable
     fun InfoRow(
         title: String,
@@ -299,7 +291,6 @@ private fun InfoCard(state: HomeUiState) {
                         Icon(
                             imageVector = Icons.Filled.Tag,
                             contentDescription = null,
-                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -312,7 +303,6 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.PhoneAndroid,
                         contentDescription = null,
-                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -324,7 +314,6 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Memory,
                         contentDescription = null,
-                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -336,7 +325,6 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Android,
                         contentDescription = null,
-                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -348,7 +336,6 @@ private fun InfoCard(state: HomeUiState) {
                     Image(
                         painter = painterResource(R.drawable.ic_fingerprint_24dp),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(iconTint),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -361,7 +348,6 @@ private fun InfoCard(state: HomeUiState) {
                     Icon(
                         imageVector = Icons.Filled.Security,
                         contentDescription = null,
-                        tint = iconTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -401,56 +387,6 @@ fun UpdateCard(state: HomeUiState) {
                         )
                     }
                 }
-            )
-        }
-    }
-}
-
-@Composable
-fun LearnMoreCard() {
-    val uriHandler = LocalUriHandler.current
-    val url = "https://apatch.dev"
-
-    Card(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { uriHandler.openUri(url) }
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier.width(40.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Info,
-                    contentDescription = null,
-                    tint = colorScheme.secondaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.home_learn_apatch),
-                    fontSize = MiuixTheme.textStyles.headline1.fontSize,
-                    fontWeight = FontWeight.Medium,
-                    color = colorScheme.onSurface
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = stringResource(R.string.home_click_to_learn_apatch),
-                    fontSize = MiuixTheme.textStyles.body2.fontSize,
-                    color = colorScheme.onSurfaceVariantSummary
-                )
-            }
-            Icon(
-                imageVector = MiuixIcons.Link,
-                tint = colorScheme.onSurface,
-                contentDescription = null
             )
         }
     }
