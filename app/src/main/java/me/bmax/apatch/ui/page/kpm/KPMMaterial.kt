@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Update
-import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
@@ -51,7 +50,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -296,14 +294,7 @@ fun KPModuleScreenMaterial(
                             modifier = Modifier.padding(start = 12.dp)
                         )
                     },
-                    actions = {
-                        IconButton(onClick = { navigator.navigateToOnline(kpmOnly = true) }) {
-                            Icon(
-                                imageVector = Icons.Outlined.Cloud,
-                                contentDescription = stringResource(R.string.online_module)
-                            )
-                        }
-                    },
+                    actions = { },
                     scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = backdrop.getMaterial3AppBarColor(),
