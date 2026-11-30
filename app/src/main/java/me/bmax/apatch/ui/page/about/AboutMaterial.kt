@@ -161,7 +161,7 @@ fun AboutScreenMaterial() {
                         summary = stringResource(R.string.about_github_summary),
                         icon = painterResource(R.drawable.github)
                     ) {
-                        uriHandler.openUri("https://github.com/LyraVoid/FolkLite")
+                        uriHandler.openUri("https://github.com/bmax121/APatch")
                     }
                 }
                 item {
