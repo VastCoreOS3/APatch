@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Memory
@@ -291,153 +292,122 @@ private fun UpdateCardMaterial(state: HomeUiState) {
 }
 
 @Composable
+private fun InfoRowMaterial(
+    icon: @Composable () -> Unit,
+    title: String,
+    content: String,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier.width(40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            icon()
+        }
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+                text = content,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
 private fun InfoCardMaterial(state: HomeUiState) {
+    val iconTint = MaterialTheme.colorScheme.secondaryContainer
     SegmentedColumn(contentPadding = PaddingValues(0.dp)) {
         if (state.kpState != APApplication.State.UNKNOWN_STATE) {
             item { shape ->
                 Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    InfoRowMaterial(
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Filled.Tag,
+                                contentDescription = null,
+                                tint = iconTint,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        },
+                        title = stringResource(R.string.home_su_path),
+                        content = state.suPath
+                    )
+                }
+            }
+        }
+        item { shape ->
+            Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
+                InfoRowMaterial(
+                    icon = {
                         Icon(
-                            imageVector = Icons.Filled.Tag,
+                            imageVector = Icons.Filled.PhoneAndroid,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
-                        Spacer(Modifier.width(16.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.home_su_path),
-                                style = MaterialTheme.typography.titleSmall
-                            )
-                            Text(
-                                text = state.suPath,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
+                    },
+                    title = stringResource(R.string.home_device_info),
+                    content = state.deviceInfo
+                )
             }
         }
         item { shape ->
             Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.PhoneAndroid,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.home_device_info),
-                            style = MaterialTheme.typography.titleSmall
+                InfoRowMaterial(
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Filled.Memory,
+                            contentDescription = null,
+                            tint = iconTint,
+                            modifier = Modifier.size(20.dp)
                         )
-                        Text(
-                            text = state.deviceInfo,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                    },
+                    title = stringResource(R.string.home_kernel),
+                    content = state.kernelVersion
+                )
             }
         }
         item { shape ->
             Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Memory,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.home_kernel),
-                            style = MaterialTheme.typography.titleSmall
+                InfoRowMaterial(
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Filled.Android,
+                            contentDescription = null,
+                            tint = iconTint,
+                            modifier = Modifier.size(20.dp)
                         )
-                        Text(
-                            text= state.kernelVersion,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                    },
+                    title = stringResource(R.string.home_system_version),
+                    content = state.androidVersion
+                )
             }
         }
         item { shape ->
             Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Android,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            stringResource(R.string.home_system_version),
-                            style = MaterialTheme.typography.titleSmall
+                InfoRowMaterial(
+                    icon = {
+                        Image(
+                            painter = painterResource(R.drawable.ic_fingerprint_24dp),
+                            contentDescription = null,
+                            colorFilter = ColorFilter.tint(iconTint),
+                            modifier = Modifier.size(20.dp)
                         )
-                        Text(
-                            state.androidVersion,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-        item { shape ->
-            Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_fingerprint_24dp),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.home_fingerprint),
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                        Text(
-                            text = state.fingerprint,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                    },
+                    title = stringResource(R.string.home_fingerprint),
+                    content = state.fingerprint
+                )
             }
         }
         item { shape ->
@@ -448,31 +418,18 @@ private fun InfoCardMaterial(state: HomeUiState) {
                 else -> stringResource(R.string.home_selinux_status_unknown)
             }
             Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Filled.Security,
-                        null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            stringResource(R.string.home_selinux_status),
-                            style = MaterialTheme.typography.titleSmall
+                InfoRowMaterial(
+                    icon = {
+                        Icon(
+                            Icons.Filled.Security,
+                            null,
+                            tint = iconTint,
+                            modifier = Modifier.size(20.dp)
                         )
-                        Text(
-                            selinuxText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                    },
+                    title = stringResource(R.string.home_selinux_status),
+                    content = selinuxText
+                )
             }
         }
     }
@@ -496,6 +453,18 @@ private fun LearnMoreCardMaterial() {
                 .padding(20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Box(
+                modifier = Modifier.width(40.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.secondaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.home_learn_apatch),
