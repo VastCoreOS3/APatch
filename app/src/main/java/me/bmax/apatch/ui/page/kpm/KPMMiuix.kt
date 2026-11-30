@@ -56,15 +56,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.ChipLabel
 import me.bmax.apatch.ui.component.ScrollToTopOnChange
 import me.bmax.apatch.ui.component.dialog.ConfirmResult
-import me.bmax.apatch.ui.component.dialog.ModuleDownloadProgressHost
 import me.bmax.apatch.ui.component.miuix.DropdownItem
 import me.bmax.apatch.ui.component.miuix.IconTextButton
 import me.bmax.apatch.ui.component.dialog.rememberConfirmDialog
@@ -72,9 +69,6 @@ import me.bmax.apatch.ui.component.dialog.rememberLoadingDialog
 import me.bmax.apatch.ui.component.searchbar.AppSearchBar
 import me.bmax.apatch.ui.navigation.LocalNavigator
 import me.bmax.apatch.ui.page.patch.PatchMode
-import me.bmax.apatch.util.DownloadCancelHandle
-import me.bmax.apatch.util.ModuleRepo
-import me.bmax.apatch.util.reboot
 import me.bmax.apatch.ui.theme.blurEffect
 import me.bmax.apatch.ui.theme.getAppBarColor
 import me.bmax.apatch.ui.theme.rememberBlurBackdrop
@@ -100,7 +94,6 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Add
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.Settings
-import top.yukonga.miuix.kmp.icon.extended.Update
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
@@ -157,20 +150,9 @@ fun KPModuleScreenMiuix(
     val successToastText = stringResource(id = R.string.kpm_load_toast_succ)
     val failToastText = stringResource(id = R.string.kpm_load_toast_failed)
     val installSuccessText = stringResource(R.string.kpm_install_toast_succ)
-    val updateTitleText = stringResource(R.string.kpm_update_confirm_title)
-    val updateConfirmText = stringResource(R.string.kpm_update_confirm)
-    val updateText = stringResource(R.string.kpm_update)
-    val updateSuccessText = stringResource(R.string.kpm_update_succ)
-    val downloadFailedText = stringResource(R.string.online_download_failed)
-    val downloadCancelledText = stringResource(R.string.online_download_cancelled)
-    val installFailedText = stringResource(R.string.online_install_failed)
-    val rebootText = stringResource(R.string.reboot)
     val controlMsgText = stringResource(R.string.kpm_control_outMsg)
     val controlOkText = stringResource(R.string.kpm_control_ok)
     val controlFailText = stringResource(R.string.kpm_control_failed)
-
-    val updateTask = remember { mutableStateOf<Pair<String, Int>?>(null) }
-    var updateHandle by remember { mutableStateOf<DownloadCancelHandle?>(null) }
 
     suspend fun onModuleInstall(uri: Uri) {
         val rc = viewModel.installModule(uri)
@@ -188,58 +170,6 @@ fun KPModuleScreenMiuix(
             "$controlFailText\n$controlMsgText: ${result.outMsg}"
         }
         Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
-    }
-
-    suspend fun onModuleUpdate(module: KPModel.KPMInfo) {
-        val update = uiState.updates[module.moduleId] ?: return
-        val confirmed = confirmDialog.awaitConfirm(
-            title = updateTitleText,
-            content = updateConfirmText.format(module.name, update.version),
-            confirm = updateText,
-            dismiss = cancelText
-        )
-        if (confirmed != ConfirmResult.Confirmed) return
-
-        updateTask.value = module.name to 0
-        val handle = DownloadCancelHandle()
-        updateHandle = handle
-        val file = try {
-            ModuleRepo.downloadModuleFile(
-                id = module.moduleId,
-                kpm = true,
-                fileName = "${module.moduleId}-${update.version}.kpm",
-                authorUrl = update.authorUrl,
-                cancel = handle
-            ) { percent -> updateTask.value = module.name to percent }
-        } finally {
-            updateTask.value = null
-            updateHandle = null
-        }
-        if (handle.isCancelled) {
-            Toast.makeText(context, downloadCancelledText, Toast.LENGTH_SHORT).show()
-            return
-        }
-        if (file == null) {
-            Toast.makeText(context, downloadFailedText, Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val rc = viewModel.installModule(Uri.fromFile(file))
-        file.delete()
-        if (rc != 0) {
-            Toast.makeText(context, installFailedText.format(rc), Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val rebootConfirmed = confirmDialog.awaitConfirm(
-            title = rebootText,
-            content = updateSuccessText.format(update.version),
-            confirm = rebootText,
-            dismiss = cancelText
-        )
-        if (rebootConfirmed == ConfirmResult.Confirmed) {
-            withContext(Dispatchers.IO) { reboot() }
-        }
     }
 
     val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
@@ -348,7 +278,6 @@ fun KPModuleScreenMiuix(
             onControl = { module ->
                 viewModel.openControlDialog(module)
             },
-            onUpdate = { module -> scope.launch { onModuleUpdate(module) } },
             onToggle = { module, enabled ->
                 scope.launch { viewModel.setModuleDisabled(module, enabled) }
             },
@@ -368,7 +297,6 @@ fun KPModuleScreenMiuix(
             }
         )
     }
-    ModuleDownloadProgressHost(updateTask) { updateHandle?.cancel() }
 }
 
 @Composable
@@ -506,7 +434,6 @@ private fun KPModuleList(
     onRefresh: () -> Unit,
     onUninstall: (KPModel.KPMInfo) -> Unit,
     onControl: (KPModel.KPMInfo) -> Unit,
-    onUpdate: (KPModel.KPMInfo) -> Unit,
     onToggle: (KPModel.KPMInfo, Boolean) -> Unit,
     backdrop: LayerBackdrop?,
     state: LazyListState,
@@ -515,7 +442,6 @@ private fun KPModuleList(
     bottomPadding: Dp,
     scaffoldPadding: PaddingValues = PaddingValues(),
 ) {
-    val updates = uiState.updates
     Box(modifier = Modifier.padding(scaffoldPadding)) {
         PullToRefresh(
             isRefreshing = uiState.isRefreshing,
@@ -597,10 +523,8 @@ private fun KPModuleList(
                         ) { module ->
                             KPModuleItem(
                                 module = module,
-                                update = updates[module.moduleId],
                                 onUninstall = { onUninstall(module) },
                                 onControl = { onControl(module) },
-                                onUpdate = { onUpdate(module) },
                                 onToggle = { enabled -> onToggle(module, enabled) }
                             )
 
@@ -617,10 +541,8 @@ private fun KPModuleList(
 @Composable
 private fun KPModuleItem(
     module: KPModel.KPMInfo,
-    update: KPModel.KpmUpdateInfo?,
     onUninstall: (KPModel.KPMInfo) -> Unit,
     onControl: (KPModel.KPMInfo) -> Unit,
-    onUpdate: (KPModel.KPMInfo) -> Unit,
     onToggle: (Boolean) -> Unit,
     alpha: Float = 1f,
 ) {
@@ -700,14 +622,6 @@ private fun KPModuleItem(
                                 textDecoration = decoration
                             )
                         }
-
-                        if (update != null) {
-                            Text(
-                                text = stringResource(R.string.kpm_update_available, update.version),
-                                fontSize = 12.sp,
-                                color = colorScheme.primary
-                            )
-                        }
                     }
 
                     if (module.installed && module.loadSource != "embedded") {
@@ -744,16 +658,6 @@ private fun KPModuleItem(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.End
                 ) {
-                    if (update != null) {
-                        IconTextButton(
-                            iconRes = MiuixIcons.Update,
-                            textRes = R.string.kpm_update,
-                            onClick = { onUpdate(module) },
-                        )
-
-                        Spacer(modifier = Modifier.width(12.dp))
-                    }
-
                     IconTextButton(
                         iconRes = MiuixIcons.Settings,
                         textRes = R.string.kpm_control,
