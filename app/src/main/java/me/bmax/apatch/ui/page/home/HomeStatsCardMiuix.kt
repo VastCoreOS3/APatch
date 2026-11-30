@@ -178,7 +178,8 @@ fun KStatusCard(
                             LabelText(
                                 label = badge,
                                 containerColor = colorScheme.onSurface.copy(alpha = 0.12f),
-                                contentColor = colorScheme.onSurface
+                                contentColor = colorScheme.onSurface,
+                                fontSize = 12.sp
                             )
                         }
                     }
