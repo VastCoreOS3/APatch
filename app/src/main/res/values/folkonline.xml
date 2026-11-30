@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folk_online_entry">FolkLite modules</string>
+    <string name="folk_online_apm_title">FolkLite APM modules</string>
+    <string name="folk_online_kpm_title">FolkLite KPM modules</string>
+    <string name="folk_module_args">Args: %s</string>
+    <string name="folk_args_nocontrol">NoControl</string>
+    <string name="folk_args_control">Control</string>
+</resources>
