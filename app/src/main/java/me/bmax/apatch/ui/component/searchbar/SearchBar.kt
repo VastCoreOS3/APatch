@@ -8,14 +8,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 /**
- * Shared search bar that dispatches to the Miuix or Material3 implementation
- * based on the active UI mode. It manages its own expanded state and clears
- * the query when the bar collapses, keeping behavior identical across the
- * dual variants and all pages (SuperUser / APM / KPM).
+ * Shared search bar built on the Miuix implementation. It manages its own
+ * expanded state and clears the query when the bar collapses, keeping behavior
+ * identical across all pages (SuperUser / APM / KPM).
  *
  * @param query the current search text.
  * @param onQueryChange callback invoked when the text changes.
@@ -43,26 +40,14 @@ fun AppSearchBar(
         onExpandedChange(false)
     }
 
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> AppSearchBarMiuix(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = modifier,
-            onSearch = onSearch,
-            placeholder = placeholder,
-            expanded = expanded,
-            onExpandedChange = onExpandedChange,
-            content = content,
-        )
-        UiMode.Material -> AppSearchBarMaterial(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = modifier,
-            onSearch = onSearch,
-            placeholder = placeholder,
-            expanded = expanded,
-            onExpandedChange = onExpandedChange,
-            content = content,
-        )
-    }
+    AppSearchBarMiuix(
+        query = query,
+        onQueryChange = onQueryChange,
+        modifier = modifier,
+        onSearch = onSearch,
+        placeholder = placeholder,
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        content = content,
+    )
 }

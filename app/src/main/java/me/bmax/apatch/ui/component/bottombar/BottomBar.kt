@@ -20,8 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -47,10 +45,7 @@ fun rememberAvailablePages(): List<BottomBarDestination> {
 
 @Composable
 fun BottomBar(backdrop: LayerBackdrop?) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> BottomBarMiuix(backdrop)
-        UiMode.Material -> BottomBarMaterial(backdrop)
-    }
+    BottomBarMiuix(backdrop)
 }
 
 enum class BottomBarDestination(

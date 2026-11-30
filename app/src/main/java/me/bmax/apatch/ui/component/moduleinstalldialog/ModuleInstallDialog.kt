@@ -11,9 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.ui.LocalUiMode
 import me.bmax.apatch.ui.component.dialog.rememberLoadingDialog
-import me.bmax.apatch.ui.UiMode
 import me.bmax.apatch.util.InstallPreview
 import me.bmax.apatch.util.ModuleParser
 
@@ -45,19 +43,11 @@ fun ModuleInstallDialog(
     }
 
     previewData?.let { data ->
-        when (LocalUiMode.current) {
-            UiMode.Miuix -> ModuleInstallDialogMiuix(
-                data = data,
-                moduleIcon = moduleIcon,
-                onDismiss = onDismiss,
-                onConfirm = { onConfirm(uri) }
-            )
-            UiMode.Material -> ModuleInstallDialogMaterial(
-                data = data,
-                moduleIcon = moduleIcon,
-                onDismiss = onDismiss,
-                onConfirm = { onConfirm(uri) }
-            )
-        }
+        ModuleInstallDialogMiuix(
+            data = data,
+            moduleIcon = moduleIcon,
+            onDismiss = onDismiss,
+            onConfirm = { onConfirm(uri) }
+        )
     }
 }

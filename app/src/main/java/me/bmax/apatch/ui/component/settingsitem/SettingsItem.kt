@@ -3,8 +3,6 @@ package me.bmax.apatch.ui.component.settingsitem
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 @Composable
 fun ArrowItem(
@@ -16,26 +14,15 @@ fun ArrowItem(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> ArrowItemMiuix(
-            title = title,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onClick = onClick
-        )
-        UiMode.Material -> ArrowItemMaterial(
-            title = title,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onClick = onClick
-        )
-    }
+    ArrowItemMiuix(
+        title = title,
+        modifier = modifier,
+        summary = summary,
+        icon = icon,
+        contentDescription = contentDescription,
+        enabled = enabled,
+        onClick = onClick
+    )
 }
 
 @Composable
@@ -49,28 +36,16 @@ fun SwitchItem(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> SwitchItemMiuix(
-            title = title,
-            checked = checked,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
-        UiMode.Material -> SwitchItemMaterial(
-            title = title,
-            checked = checked,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
-    }
+    SwitchItemMiuix(
+        title = title,
+        checked = checked,
+        modifier = modifier,
+        summary = summary,
+        icon = icon,
+        contentDescription = contentDescription,
+        enabled = enabled,
+        onCheckedChange = onCheckedChange
+    )
 }
 
 @Composable
@@ -85,28 +60,15 @@ fun DropdownItem(
     enabled: Boolean = true,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> DropdownItemMiuix(
-            title = title,
-            items = items,
-            selectedIndex = selectedIndex,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onSelectedIndexChange = onSelectedIndexChange
-        )
-        UiMode.Material -> DropdownItemMaterial(
-            title = title,
-            items = items,
-            selectedIndex = selectedIndex,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onSelectedIndexChange = onSelectedIndexChange
-        )
-    }
+    DropdownItemMiuix(
+        title = title,
+        items = items,
+        selectedIndex = selectedIndex,
+        modifier = modifier,
+        summary = summary,
+        icon = icon,
+        contentDescription = contentDescription,
+        enabled = enabled,
+        onSelectedIndexChange = onSelectedIndexChange
+    )
 }

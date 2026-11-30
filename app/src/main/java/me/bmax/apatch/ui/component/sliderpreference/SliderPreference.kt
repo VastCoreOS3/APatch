@@ -3,8 +3,6 @@ package me.bmax.apatch.ui.component.sliderpreference
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 @Composable
 fun SliderPreference(
@@ -21,33 +19,18 @@ fun SliderPreference(
     onClick: (() -> Unit)? = null,
     holdDownState: Boolean = false,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> SliderPreferenceMiuix(
-            title = title,
-            value = value,
-            onValueChangeFinished = onValueChangeFinished,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            valueRange = valueRange,
-            keyPoints = keyPoints,
-            magnetThreshold = magnetThreshold,
-            valueTextFormatter = valueTextFormatter,
-            onClick = onClick,
-            holdDownState = holdDownState,
-        )
-        UiMode.Material -> SliderPreferenceMaterial(
-            title = title,
-            value = value,
-            onValueChangeFinished = onValueChangeFinished,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            valueRange = valueRange,
-            keyPoints = keyPoints,
-            magnetThreshold = magnetThreshold,
-            valueTextFormatter = valueTextFormatter,
-            onClick = onClick,
-        )
-    }
+    SliderPreferenceMiuix(
+        title = title,
+        value = value,
+        onValueChangeFinished = onValueChangeFinished,
+        modifier = modifier,
+        summary = summary,
+        icon = icon,
+        valueRange = valueRange,
+        keyPoints = keyPoints,
+        magnetThreshold = magnetThreshold,
+        valueTextFormatter = valueTextFormatter,
+        onClick = onClick,
+        holdDownState = holdDownState,
+    )
 }

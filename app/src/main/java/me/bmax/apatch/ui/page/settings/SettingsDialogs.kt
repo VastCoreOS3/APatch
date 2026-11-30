@@ -9,8 +9,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 import me.bmax.apatch.ui.component.dialog.ConfirmResult
 import me.bmax.apatch.ui.component.dialog.rememberConfirmDialog
 import me.bmax.apatch.ui.component.dialog.rememberLoadingDialog
@@ -20,23 +18,14 @@ import me.bmax.apatch.util.formatSize
 @Composable
 fun SettingsDialogOverlay(uiState: SettingsUiState, viewModel: SettingsViewModel) {
     when (uiState.currentDialog) {
-        SettingDialogType.RESET_SU_PATH -> when (LocalUiMode.current) {
-            UiMode.Miuix -> ResetSUPathDialogMiuix(uiState, viewModel)
-            UiMode.Material -> ResetSUPathDialogMaterial(uiState, viewModel)
-        }
+        SettingDialogType.RESET_SU_PATH -> ResetSUPathDialogMiuix(uiState, viewModel)
 
         SettingDialogType.CLEAR_CACHE ->
             ClearDialog(uiState.cacheSize, viewModel)
 
-        SettingDialogType.SEND_LOG -> when (LocalUiMode.current) {
-            UiMode.Miuix -> LogDialogMiuix(viewModel)
-            UiMode.Material -> LogDialogMaterial(viewModel)
-        }
+        SettingDialogType.SEND_LOG -> LogDialogMiuix(viewModel)
 
-        SettingDialogType.SELINUX_HIDE_WARNING -> when (LocalUiMode.current) {
-            UiMode.Miuix -> SelinuxHideWarningDialogMiuix(uiState, viewModel)
-            UiMode.Material -> SelinuxHideWarningDialogMaterial(uiState, viewModel)
-        }
+        SettingDialogType.SELINUX_HIDE_WARNING -> SelinuxHideWarningDialogMiuix(uiState, viewModel)
 
         SettingDialogType.NONE -> { /* None */ }
     }
