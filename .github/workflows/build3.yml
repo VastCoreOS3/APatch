@@ -1,4 +1,4 @@
-name: Build Manager 3
+name: Build Manager
 
 on:
   push:
