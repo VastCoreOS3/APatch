@@ -31,7 +31,7 @@ import me.bmax.apatch.ui.component.dialog.rememberJailbreakSoftRebootDialog
 import me.bmax.apatch.ui.component.labeltext.LabelText
 import me.bmax.apatch.ui.navigation.LocalNavigator
 import me.bmax.apatch.ui.page.patch.PatchMode
-import me.bmax.apatch.ui.theme.isInDarkTheme
+import me.bmax.apatch.ui.theme.LocalIsDarkTheme
 import me.bmax.apatch.util.Version
 import me.bmax.apatch.util.Version.getManagerVersion
 import me.bmax.apatch.util.reboot
@@ -57,6 +57,7 @@ fun KStatusCard(
     onJailbreakClick: () -> Unit,
 ) {
     val navigator = LocalNavigator.current
+    val isDark = LocalIsDarkTheme.current
     val cardState = remember(kpState, apState) {
         kpState.toKPatchCardState(apState, managerVersion)
     }
@@ -94,7 +95,7 @@ fun KStatusCard(
                     cardState.buttonAction == KPatchAction.UPDATE -> colorScheme.errorContainer
                     cardState.buttonAction == KPatchAction.UNKNOWN_STATE -> colorScheme.surfaceVariant
                     isDynamicColor -> colorScheme.secondaryContainer
-                    isInDarkTheme(0) -> Color(0xFF1A3825)
+                    isDark -> Color(0xFF1A3825)
                     else -> Color(0xFFDFFAE4)
                 }
             ),
