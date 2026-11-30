@@ -25,8 +25,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.parcelize.Parcelize
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 import me.bmax.apatch.util.RebootMode
 import me.bmax.apatch.util.isJailbreakMode
 import me.bmax.apatch.util.reboot
@@ -310,11 +308,7 @@ fun rememberLoadingDialog(): LoadingDialogHandle {
     val visible = remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    val uiMode = LocalUiMode.current
-    when (uiMode) {
-        UiMode.Miuix -> if (visible.value) LoadingDialogMiuix()
-        UiMode.Material -> if (visible.value) LoadingDialogMaterial()
-    }
+    if (visible.value) LoadingDialogMiuix()
 
     return remember {
         LoadingDialogHandleImpl(visible, coroutineScope)
@@ -337,19 +331,11 @@ private fun rememberConfirmDialog(
         }
     )
 
-    val uiMode = LocalUiMode.current
-    when (uiMode) {
-        UiMode.Miuix -> if (visible.value) ConfirmDialogMiuix(
-            handle.visuals,
-            confirm = { coroutineScope.launch { resultChannel.send(ConfirmResult.Confirmed) } },
-            dismiss = { coroutineScope.launch { resultChannel.send(ConfirmResult.Canceled) } }
-        )
-        UiMode.Material -> if (visible.value) ConfirmDialogMaterial(
-            handle.visuals,
-            confirm = { coroutineScope.launch { resultChannel.send(ConfirmResult.Confirmed) } },
-            dismiss = { coroutineScope.launch { resultChannel.send(ConfirmResult.Canceled) } }
-        )
-    }
+    if (visible.value) ConfirmDialogMiuix(
+        handle.visuals,
+        confirm = { coroutineScope.launch { resultChannel.send(ConfirmResult.Confirmed) } },
+        dismiss = { coroutineScope.launch { resultChannel.send(ConfirmResult.Canceled) } }
+    )
 
     return handle
 }
@@ -463,8 +449,7 @@ fun rememberRebootAction(): (RebootMode) -> Unit {
 }
 
 /**
- * A reusable settings-style dialog that dispatches to the right shell
- * based on [me.bmax.apatch.ui.LocalUiMode].
+ * A reusable settings-style dialog built on the Miuix dialog shell.
  *
  * Call [EditableDialogHandle.show] to display, or use the returned handle
  * directly. The dialog includes a title, a custom body composable, and
@@ -493,39 +478,21 @@ fun rememberEditableDialog(
 ): EditableDialogHandle {
     val visible = rememberSaveable { mutableStateOf(false) }
 
-    val uiMode = LocalUiMode.current
     if (visible.value) {
-        when (uiMode) {
-            UiMode.Miuix -> me.bmax.apatch.ui.component.dialog.EditableDialogMiuix(
-                title = title,
-                content = content,
-                confirmText = confirmText,
-                dismissText = dismissText,
-                onConfirm = {
-                    onConfirm()
-                    visible.value = false
-                },
-                onDismiss = {
-                    onDismiss()
-                    visible.value = false
-                }
-            )
-
-            UiMode.Material -> me.bmax.apatch.ui.component.dialog.EditableDialogMaterial(
-                title = title,
-                content = content,
-                confirmText = confirmText,
-                dismissText = dismissText,
-                onConfirm = {
-                    onConfirm()
-                    visible.value = false
-                },
-                onDismiss = {
-                    onDismiss()
-                    visible.value = false
-                }
-            )
-        }
+        EditableDialogMiuix(
+            title = title,
+            content = content,
+            confirmText = confirmText,
+            dismissText = dismissText,
+            onConfirm = {
+                onConfirm()
+                visible.value = false
+            },
+            onDismiss = {
+                onDismiss()
+                visible.value = false
+            }
+        )
     }
 
     return remember { EditableDialogHandleImpl(visible) }
