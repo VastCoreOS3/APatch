@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_os_version">OS version</string>
+    <string name="home_android_version">Android version</string>
+    <string name="home_android_version_with_patch">%1$s | Android security update: %2$s</string>
+</resources>

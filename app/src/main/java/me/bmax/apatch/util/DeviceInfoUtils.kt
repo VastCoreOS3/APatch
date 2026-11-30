@@ -38,6 +38,53 @@ fun getSystemVersion(): String {
     return "${Build.VERSION.RELEASE} ${if (Build.VERSION.PREVIEW_SDK_INT != 0) "Preview" else ""} (API ${Build.VERSION.SDK_INT})"
 }
 
+private fun getSystemPropertyString(key: String): String? {
+    try {
+        val c = Class.forName("android.os.SystemProperties")
+        val get = c.getMethod("get", String::class.java)
+        return (get.invoke(c, key) as? String)?.trim()?.takeIf { it.isNotEmpty() }
+    } catch (e: Exception) {
+        Log.e("APatch", "[DeviceUtils] Failed to get system property: $key", e)
+    }
+    return null
+}
+
+/**
+ * The Android release the device runs, e.g. "15".
+ */
+fun getAndroidVersion(): String = Build.VERSION.RELEASE
+
+/**
+ * The Android security patch level, e.g. "2026-10-01".
+ */
+fun getSecurityPatch(): String = Build.VERSION.SECURITY_PATCH.orEmpty()
+
+/**
+ * The ROM (OS) version reported by the running system, e.g. HyperOS
+ * "3.0.307.0.VKHCNXM" or MIUI "14.0.5.0.TKHCNXM".
+ *
+ * Falls back to the ROM build id on devices that expose none of the
+ * vendor properties, and returns an empty string when nothing is known.
+ */
+fun getOsVersion(): String {
+    // HyperOS
+    getSystemPropertyString("ro.mi.os.version.name")?.let { return it }
+    getSystemPropertyString("ro.mi.os.version.incremental")
+        ?.removePrefix("OS")
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() }
+        ?.let { return it }
+
+    // MIUI
+    getSystemPropertyString("ro.miui.ui.version.name")?.let { name ->
+        val code = getSystemPropertyString("ro.miui.ui.version.code")
+        return if (code.isNullOrEmpty()) name else "$name.$code"
+    }
+
+    // Generic ROM
+    return getSystemPropertyString("ro.build.display.id").orEmpty()
+}
+
 fun getDeviceInfo(): String {
     var manufacturer = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
     if (!Build.BRAND.equals(Build.MANUFACTURER, ignoreCase = true)) {
