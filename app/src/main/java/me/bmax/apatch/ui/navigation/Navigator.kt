@@ -81,6 +81,12 @@ class Navigator(val navController: NavHostController) {
         }
     }
 
+    fun navigateToFolkOnline(kpmOnly: Boolean) {
+        navController.navigate(FolkOnlineRoute(kpmOnly)) {
+            launchSingleTop = true
+        }
+    }
+
     fun navigateToPatches(mode: PatchMode, uri: Uri? = null) {
         navController.navigate(PatchesRoute(mode, uri?.toString()))
     }

@@ -20,6 +20,7 @@ import me.bmax.apatch.ui.MainScreen
 import me.bmax.apatch.ui.UiMode
 import me.bmax.apatch.ui.component.moduleinstalldialog.ModuleInstallDialog
 import me.bmax.apatch.ui.page.about.AboutScreen
+import me.bmax.apatch.ui.page.folkonline.FolkOnlineScreen
 import me.bmax.apatch.ui.page.online.OnlineScreen
 import me.bmax.apatch.ui.page.patch.PatchesScreen
 import me.bmax.apatch.ui.page.theme.ThemeScreen
@@ -108,6 +109,14 @@ fun NavGraph() {
             composable<OnlineRoute> { backStackEntry ->
                 val args = backStackEntry.toRoute<OnlineRoute>()
                 OnlineScreen(
+                    kpmOnly = args.kpmOnly,
+                    onBack = { navigator.popBackStack() }
+                )
+            }
+
+            composable<FolkOnlineRoute> { backStackEntry ->
+                val args = backStackEntry.toRoute<FolkOnlineRoute>()
+                FolkOnlineScreen(
                     kpmOnly = args.kpmOnly,
                     onBack = { navigator.popBackStack() }
                 )

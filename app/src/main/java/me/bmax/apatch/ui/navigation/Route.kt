@@ -32,6 +32,9 @@ object ThemeRoute
 data class OnlineRoute(val kpmOnly: Boolean = false)
 
 @Serializable
+data class FolkOnlineRoute(val kpmOnly: Boolean = false)
+
+@Serializable
 data class PatchesRoute(
     val mode: PatchMode,
     val bootImageUri: String? = null
