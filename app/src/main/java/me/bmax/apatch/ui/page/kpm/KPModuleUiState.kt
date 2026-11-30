@@ -14,6 +14,4 @@ data class KPModuleUiState(
     val search: String = "",
     val controlTarget: KPModel.KPMInfo? = null,
     val showControlDialog: Boolean = false,
-    /** Repository releases newer than the persisted KPM file, by module id. */
-    val updates: Map<String, KPModel.KpmUpdateInfo> = emptyMap()
 )

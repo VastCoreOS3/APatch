@@ -56,15 +56,6 @@ object KPModel {
         var storedVersion: String = "",
     ) : IExtraInfo
 
-    /** A newer release the repository offers for an installed KPM. */
-    @Immutable
-    @Keep
-    data class KpmUpdateInfo(
-        val version: String,
-        /** The address the module document names; the repository relay backs it up. */
-        val authorUrl: String = "",
-    )
-
     @Immutable
     @Parcelize
     @Keep
