@@ -12,13 +12,13 @@
     <string name="home_patch_set_key_desc">内核补丁的唯一授权凭证</string>
     <string name="home_install_unknown">内核补丁未安装</string>
     <string name="home_install_unknown_summary">当前无法获取 Root，可能尚未修补或未刷入内核。</string>
-    <string name="reboot_download">重启至\u2009Download</string>
-    <string name="home_click_to_learn_apatch">查看\u2009APatch\u2009的特性和用法</string>
-    <string name="reboot_edl">重启至\u2009EDL</string>
+    <string name="reboot_download">重启至 Download</string>
+    <string name="home_click_to_learn_apatch">查看 APatch 的特性和用法</string>
+    <string name="reboot_edl">重启至 EDL</string>
     <string name="home_installing">安装中</string>
     <string name="safe_mode">安全模式</string>
-    <string name="reboot_recovery">重启至\u2009Recovery</string>
-    <string name="home_learn_apatch">了解\u2009APatch</string>
+    <string name="reboot_recovery">重启至 Recovery</string>
+    <string name="home_learn_apatch">了解 APatch</string>
     <string name="kernel_patch">内核补丁</string>
     <string name="home_click_to_install">点此安装</string>
     <string name="about">关于</string>
@@ -35,20 +35,20 @@
     <string name="home_working">工作中</string>
     <string name="home_patch_next_step">下一步</string>
     <string name="home_not_installed">未安装</string>
-    <string name="reboot_bootloader">重启至\u2009Bootloader</string>
+    <string name="reboot_bootloader">重启至 Bootloader</string>
     <string name="about_source_code"><![CDATA[<p>在%1$s查看源码<p/>加入我们的%2$s频道<p/>加入我们的%3$s讨论组]]></string>
     <string name="kpatch_version">版本：%s</string>
     <string name="home_ap_cando_uninstall">卸载</string>
     <string name="apatch_version">版本：%s</string>
     <string name="home_ap_cando_install">安装</string>
-    <string name="home_apatch_version">APatch\u2009版本</string>
+    <string name="home_apatch_version">APatch 版本</string>
     <string name="home_su_path">可执行su路径</string>
     <string name="home_ap_cando_update">更新</string>
     <string name="apatch_version_update">版本：%1$s → %2$s</string>
     <string name="home_kernel">内核版本</string>
     <string name="patch_title">修补</string>
     <string name="home_fingerprint">指纹</string>
-    <string name="home_selinux_status">SELinux\u2009状态</string>
+    <string name="home_selinux_status">SELinux 状态</string>
     <string name="home_manager_version">管理器版本</string>
     <string name="kpm_unload_confirm">卸载“%s”模块？</string>
     <string name="kpm_kp_not_installed">未安装内核补丁</string>
@@ -135,7 +135,7 @@
     <string name="system_default">系统默认</string>
     <string name="settings_app_language">语言</string>
     <string name="patch">修补内核镜像</string>
-    <string name="settings_global_namespace_mode_summary">所有\u2009Root\u2009会话均使用全局挂载命名空间</string>
+    <string name="settings_global_namespace_mode_summary">所有 Root 会话均使用全局挂载命名空间</string>
     <string name="settings_global_namespace_mode">全局命名空间模式</string>
     <string name="kpatch_version_update">版本：%1$s → %2$s</string>
     <string name="kpatch_shadow_path_title">内核补丁</string>
@@ -144,7 +144,7 @@
     <string name="patch_config_title">修补内核</string>
     <string name="patch_mode_bootimg_patch">修补指定内核镜像</string>
     <string name="patch_mode_patch_and_install">修补当前槽位内核</string>
-    <string name="patch_select_bootimg_btn">选择\u2009Boot\u2009镜像</string>
+    <string name="patch_select_bootimg_btn">选择 Boot 镜像</string>
     <string name="patch_start_patch_btn">开始修补</string>
     <string name="patch_item_error">‼错误‼</string>
     <string name="patch_item_bootimg">启动镜像</string>
@@ -175,7 +175,7 @@
     <string name="hide_apatch_dialog_summary">将使用新的名称安装管理器</string>
     <string name="hide_apatch_manager_failure">隐藏失败，请提交反馈！</string>
     <string name="hide_apatch_manager_summary">安装代理应用，安装包 ID 随机且自定义应用标签</string>
-    <string name="hide_apatch_manager">隐藏\u2009APatch\u2009管理器</string>
+    <string name="hide_apatch_manager">隐藏 APatch 管理器</string>
     <string name="kpm_embed">嵌入</string>
     <string name="kpm_add_kpm">添加内核模块</string>
     <string name="kpm_install">安装</string>
@@ -186,16 +186,16 @@
     <string name="mode_select_page_title">安装</string>
     <string name="mode_select_page_patch_and_install">直接安装（通常选择此项）</string>
     <string name="mode_select_page_select_file">选取要修补的启动映像文件</string>
-    <string name="mode_select_page_install_inactive_slot">修补另一槽位内核（用于\u2009OTA\u2009之后）</string>
+    <string name="mode_select_page_install_inactive_slot">修补另一槽位内核（用于 OTA 之后）</string>
     <string name="mode_select_page_install_inactive_slot_warning">将在重启后强制切换到另一个槽位！
-\n注意只能在\u2009OTA\u2009更新完成后的重启之前使用。
+\n注意只能在 OTA 更新完成后的重启之前使用。
 \n确定要继续吗？</string>
     <string name="home_more_menu_feedback_or_suggestion">反馈或建议</string>
     <string name="home_more_menu_about">关于</string>
     <string name="settings_check_update">检查更新</string>
     <string name="patch_mode_install_to_next_slot">修补另一槽位内核</string>
     <string name="apm_webui_open">打开</string>
-    <string name="enable_web_debugging">启用\u2009WebView\u2009调试</string>
+    <string name="enable_web_debugging">启用 WebView 调试</string>
     <string name="home_new_apatch_found">发现新版本：%s，单击升级。</string>
     <string name="settings_check_update_summary">应用启动时自动检测更新</string>
     <string name="settings_clear_super_key_dialog">确定要继续吗？</string>
@@ -217,10 +217,10 @@
     <string name="jailbreak">越狱</string>
     <string name="jailbreak_triggered">越狱已触发，等待获取 root 后软重启。</string>
     <string name="reboot_soft">软重启</string>
-    <string name="enable_web_debugging_summary">可用于调试\u2009WebUI，请仅在需要时启用。</string>
+    <string name="enable_web_debugging_summary">可用于调试 WebUI，请仅在需要时启用。</string>
     <string name="home_device_info">设备</string>
     <string name="home_system_version">系统版本</string>
-    <string name="home_kpatch_version">KernelPatch\u2009版本</string>
+    <string name="home_kpatch_version">KernelPatch 版本</string>
     <string name="home_dialog_uninstall_title">卸载</string>
     <string name="home_dialog_uninstall_ap_only">仅卸载系统补丁</string>
     <string name="home_dialog_uninstall_all">完全卸载</string>
