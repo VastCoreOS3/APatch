@@ -45,7 +45,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 
 @Composable
-fun AboutScreenMiuix() {
+fun AboutScreen() {
     val navigator = LocalNavigator.current
     val scrollBehavior = MiuixScrollBehavior()
     val uriHandler = LocalUriHandler.current
