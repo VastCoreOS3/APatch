@@ -32,7 +32,7 @@ import top.yukonga.miuix.kmp.icon.extended.Copy
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-fun CrashScreenMiuix(
+fun CrashScreen(
     message: String
 ) {
     val clipboard = LocalClipboard.current
@@ -83,8 +83,8 @@ fun CrashScreenMiuix(
 
 @Preview
 @Composable
-private fun CrashScreenMiuixPreview() {
+private fun CrashScreenPreview() {
     APatchTheme {
-        CrashScreenMiuix("Crash log here")
+        CrashScreen("Crash log here")
     }
 }
