@@ -19,7 +19,7 @@ fun LabelTextMaterial(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = contentColorFor(containerColor),
-    fontSize: TextUnit = TextUnit.Unspecified
+    fontSize: TextUnit? = null
 ) {
     Surface(
         modifier = Modifier
@@ -31,8 +31,7 @@ fun LabelTextMaterial(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmallEmphasized,
-            fontSize = fontSize.takeIf { it.isSpecified }
-                ?: MaterialTheme.typography.labelSmallEmphasized.fontSize,
+            fontSize = fontSize ?: MaterialTheme.typography.labelSmallEmphasized.fontSize,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
             color = contentColor,
             maxLines = 1,
