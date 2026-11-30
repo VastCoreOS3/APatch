@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import top.yukonga.miuix.kmp.basic.Text
@@ -19,7 +20,8 @@ fun LabelTextMiuix(
     label: String,
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = contentColorFor(containerColor)
+    contentColor: Color = contentColorFor(containerColor),
+    fontSize: TextUnit = TextUnit.Unspecified
 ) {
     Box(
         modifier = Modifier
@@ -34,7 +36,7 @@ fun LabelTextMiuix(
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
             text = label,
             color = contentColor,
-            fontSize = 9.sp,
+            fontSize = fontSize.takeIf { it.isSpecified } ?: 9.sp,
             fontWeight = FontWeight(750),
             maxLines = 1,
             softWrap = false
