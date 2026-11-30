@@ -52,7 +52,7 @@ import me.bmax.apatch.ui.component.loadingindicator.LoadingIndicator
 import me.bmax.apatch.ui.theme.APatchAppTheme
 import me.bmax.apatch.ui.theme.readAppThemeSettings
 import me.bmax.apatch.ui.webui.AppIconUtil
-import me.bmax.apatch.ui.webui.HandleWebUIEventMiuix
+import me.bmax.apatch.ui.webui.HandleWebUIEvent
 import me.bmax.apatch.ui.webui.Insets
 import me.bmax.apatch.ui.webui.SuFilePathHandler
 import me.bmax.apatch.ui.webui.WebUIEvent
@@ -123,7 +123,7 @@ class WebUIActivity : ComponentActivity() {
                         }
                     }
                 }
-                HandleWebUIEventMiuix(
+                HandleWebUIEvent(
                     event = uiEvent,
                     onAlertResult = ::dismissAlert,
                     onConfirmResult = ::dismissConfirm,
