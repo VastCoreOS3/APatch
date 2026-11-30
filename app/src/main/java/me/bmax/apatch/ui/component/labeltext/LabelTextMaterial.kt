@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -17,7 +18,8 @@ fun LabelTextMaterial(
     label: String,
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = contentColorFor(containerColor)
+    contentColor: Color = contentColorFor(containerColor),
+    fontSize: TextUnit = TextUnit.Unspecified
 ) {
     Surface(
         modifier = Modifier
@@ -29,6 +31,8 @@ fun LabelTextMaterial(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmallEmphasized,
+            fontSize = fontSize.takeIf { it.isSpecified }
+                ?: MaterialTheme.typography.labelSmallEmphasized.fontSize,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
             color = contentColor,
             maxLines = 1,
