@@ -33,3 +33,4 @@ fun LabelText(
             fontSize = fontSize
         )
     }
+}
