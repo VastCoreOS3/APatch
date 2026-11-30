@@ -1,6 +1,7 @@
 package me.bmax.apatch.ui.page.about
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,13 +10,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -24,11 +32,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.effect.MiuixEffectBackground
 import me.bmax.apatch.ui.navigation.LocalNavigator
+import me.bmax.apatch.ui.theme.LocalIsDarkTheme
 import me.bmax.apatch.ui.theme.blurEffect
 import me.bmax.apatch.ui.theme.getAppBarColor
 import me.bmax.apatch.ui.theme.rememberBlurBackdrop
-import me.bmax.apatch.ui.theme.withBackdrop
 import me.bmax.apatch.util.Version
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
@@ -38,6 +47,7 @@ import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TopAppBar
+import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Back
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -51,129 +61,165 @@ fun AboutScreen() {
     val uriHandler = LocalUriHandler.current
 
     val backdrop = rememberBlurBackdrop()
+    val isDark = LocalIsDarkTheme.current
+    val surfaceColor = MiuixTheme.colorScheme.surface
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                modifier = Modifier.blurEffect(backdrop),
-                title = stringResource(R.string.about),
-                color = backdrop.getAppBarColor(),
-                scrollBehavior = scrollBehavior,
-                navigationIcon = {
-                    IconButton(onClick = {navigator.popBackStack()}) {
-                        Icon(imageVector = MiuixIcons.Back, contentDescription = null)
-                    }
-                },
-            )
+    val listState = rememberLazyListState()
+    var headerHeightPx by remember { mutableStateOf(0) }
+
+    // 头部完全滚出后渐变淡到 0，避免和下方卡片文字互相干扰
+    val backgroundAlpha by remember {
+        derivedStateOf {
+            when {
+                headerHeightPx <= 0 -> 1f
+                listState.firstVisibleItemIndex > 0 -> 0f
+                else -> (1f - listState.firstVisibleItemScrollOffset.toFloat() / headerHeightPx)
+                    .coerceIn(0f, 1f)
+            }
         }
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .withBackdrop(backdrop)
-                .overScrollVertical()
-                .nestedScroll(scrollBehavior.nestedScrollConnection),
-            contentPadding = innerPadding,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            item {
-                Spacer(modifier = Modifier.height(40.dp))
+    }
 
-                Surface(
-                    modifier = Modifier.size(95.dp),
-                    color = colorResource(id = R.color.ic_launcher_background),
-                    shape = RoundedCornerShape(30.dp)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                        modifier = Modifier.scale(1.4f),
-                        contentDescription = "icon",
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
+    ) {
+        MiuixEffectBackground(
+            surface = surfaceColor,
+            isDark = isDark,
+            modifier = Modifier.fillMaxSize(),
+            alpha = { backgroundAlpha },
+        ) {
+            Scaffold(
+                containerColor = Color.Transparent,
+                topBar = {
+                    TopAppBar(
+                        modifier = Modifier.blurEffect(backdrop),
+                        title = stringResource(R.string.about),
+                        color = backdrop.getAppBarColor(),
+                        scrollBehavior = scrollBehavior,
+                        navigationIcon = {
+                            IconButton(onClick = { navigator.popBackStack() }) {
+                                Icon(imageVector = MiuixIcons.Back, contentDescription = null)
+                            }
+                        },
                     )
                 }
-
-                Spacer(modifier = Modifier.height(20.dp))
-            }
-
-            item {
-                Text(
-                    text = stringResource(id = R.string.app_name),
-                    style = MiuixTheme.textStyles.title2,
-                    fontWeight = FontWeight(550)
-                )
-                Text(
-                    text = stringResource(
-                        id = R.string.about_app_version,
-                        if (BuildConfig.VERSION_NAME.contains(BuildConfig.VERSION_CODE.toString())) "${BuildConfig.VERSION_CODE}" else "${BuildConfig.VERSION_CODE} (${BuildConfig.VERSION_NAME})"
-                    ),
-                    style = MiuixTheme.textStyles.body2,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                    modifier = Modifier.padding(top = 5.dp)
-                )
-                Text(
-                    text = stringResource(
-                        id = R.string.about_powered_by,
-                        "KernelPatch (${Version.buildKPVString()})"
-                    ),
-                    style = MiuixTheme.textStyles.body2,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                    modifier = Modifier.padding(top = 5.dp)
-                )
-                Spacer(modifier = Modifier.height(20.dp))
-            }
-
-            item {
-                Card(
-                    modifier = Modifier.padding(horizontal = 16.dp)
+            ) { innerPadding ->
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .overScrollVertical()
+                        .nestedScroll(scrollBehavior.nestedScrollConnection),
+                    contentPadding = innerPadding,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LinkItem(
-                        title = stringResource(R.string.about_github),
-                        summary = stringResource(R.string.about_github_summary),
-                        icon = painterResource(R.drawable.github)
-                    ) {
-                        uriHandler.openUri("https://github.com/bmax121/APatch")
+                    item {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .onSizeChanged { headerHeightPx = it.height },
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Spacer(modifier = Modifier.height(40.dp))
+
+                            Surface(
+                                modifier = Modifier.size(95.dp),
+                                color = colorResource(id = R.color.ic_launcher_background),
+                                shape = RoundedCornerShape(30.dp)
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                                    modifier = Modifier.scale(1.4f),
+                                    contentDescription = "icon",
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            Text(
+                                text = stringResource(id = R.string.app_name),
+                                style = MiuixTheme.textStyles.title2,
+                                fontWeight = FontWeight(550)
+                            )
+                            Text(
+                                text = stringResource(
+                                    id = R.string.about_app_version,
+                                    if (BuildConfig.VERSION_NAME.contains(BuildConfig.VERSION_CODE.toString())) "${BuildConfig.VERSION_CODE}" else "${BuildConfig.VERSION_CODE} (${BuildConfig.VERSION_NAME})"
+                                ),
+                                style = MiuixTheme.textStyles.body2,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                                modifier = Modifier.padding(top = 5.dp)
+                            )
+                            Text(
+                                text = stringResource(
+                                    id = R.string.about_powered_by,
+                                    "KernelPatch (${Version.buildKPVString()})"
+                                ),
+                                style = MiuixTheme.textStyles.body2,
+                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                                modifier = Modifier.padding(top = 5.dp)
+                            )
+                            Spacer(modifier = Modifier.height(20.dp))
+                        }
                     }
 
-                    LinkItem(
-                        title = stringResource(R.string.about_telegram_channel),
-                        summary = stringResource(R.string.about_telegram_channel_summary),
-                        icon = painterResource(R.drawable.channel)
-                    ) {
-                        uriHandler.openUri("https://t.me/APatchChannel")
+                    item {
+                        Card(
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        ) {
+                            LinkItem(
+                                title = stringResource(R.string.about_github),
+                                summary = stringResource(R.string.about_github_summary),
+                                icon = painterResource(R.drawable.github)
+                            ) {
+                                uriHandler.openUri("https://github.com/bmax121/APatch")
+                            }
+
+                            LinkItem(
+                                title = stringResource(R.string.about_telegram_channel),
+                                summary = stringResource(R.string.about_telegram_channel_summary),
+                                icon = painterResource(R.drawable.channel)
+                            ) {
+                                uriHandler.openUri("https://t.me/APatchChannel")
+                            }
+
+                            LinkItem(
+                                title = stringResource(R.string.about_weblate),
+                                summary = stringResource(R.string.about_weblate_summary),
+                                icon = painterResource(R.drawable.weblate)
+                            ) {
+                                uriHandler.openUri("https://hosted.weblate.org/engage/APatch")
+                            }
+
+                            LinkItem(
+                                title = stringResource(R.string.about_telegram_group),
+                                summary = stringResource(R.string.about_telegram_group_summary),
+                                icon = painterResource(R.drawable.telegram)
+                            ) {
+                                uriHandler.openUri("https://t.me/apatch_discuss")
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
                     }
 
-                    LinkItem(
-                        title = stringResource(R.string.about_weblate),
-                        summary = stringResource(R.string.about_weblate_summary),
-                        icon = painterResource(R.drawable.weblate)
-                    ) {
-                        uriHandler.openUri("https://hosted.weblate.org/engage/APatch")
-                    }
-
-                    LinkItem(
-                        title = stringResource(R.string.about_telegram_group),
-                        summary = stringResource(R.string.about_telegram_group_summary),
-                        icon = painterResource(R.drawable.telegram)
-                    ) {
-                        uriHandler.openUri("https://t.me/apatch_discuss")
-                    }
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
-            item {
-                Card(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp)
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.about_app_desc),
-                            style = MiuixTheme.textStyles.body2,
-                            color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                        )
+                    item {
+                        Card(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(id = R.string.about_app_desc),
+                                    style = MiuixTheme.textStyles.body2,
+                                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                                )
+                            }
+                        }
                     }
                 }
             }
