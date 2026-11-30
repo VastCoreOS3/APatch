@@ -11,25 +11,26 @@ import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 
 private const val TAG = "ModuleRepo"
 
 /**
- * Client for the community module repository (https://repo.apatch.dev).
+ * Client for the FolkLite module repository (https://folk.mysqil.com).
  *
- * The service publishes a catalogue: every entry names the module and, once its
- * author has set one, the address of the `module.json` document that carries the
- * details (version, download address, description). The document is served
- * verbatim, so parsing it is the client's job — that is what [RepoModuleDoc] is.
+ * The catalogue endpoint returns one JSON array per module category; every entry
+ * names the module and carries its version, download address and description.
+ * The document served per module is the entry itself, so parsing it is the
+ * client's job — that is what [RepoModuleDoc] is.
  */
 object ModuleRepo {
-    const val BASE_URL = "https://repo.apatch.dev"
+    const val BASE_URL = "https://folk.mysqil.com/api/modules.php"
 
     /** How many catalogue entries are read per request. */
     const val PAGE_SIZE = 30
 
-    /** One entry of `GET /api/modules`. */
+    /** One entry of the catalogue. */
     data class RepoModule(
         val id: String,
         val kpm: Boolean,
@@ -50,7 +51,7 @@ object ModuleRepo {
         val unavailable: Boolean = false,
     )
 
-    /** A module's `module.json`, as served by `/m/<id>/info`. */
+    /** A module's document, as served by the catalogue entry. */
     data class RepoModuleDoc(
         val moduleId: String,
         val name: String,
@@ -71,6 +72,9 @@ object ModuleRepo {
         fun descriptionText(locale: Locale = Locale.getDefault()): String = localized(description, locale)
     }
 
+    /** Entries looked up by "$kpm:$id" so a document can be read back cheaply. */
+    private val entryById = ConcurrentHashMap<String, JSONObject>()
+
     /** Reads one page of the catalogue. [kpm] filters by category when non-null. */
     suspend fun listModules(
         page: Int = 1,
@@ -78,27 +82,20 @@ object ModuleRepo {
         kpm: Boolean? = null,
         search: String = "",
     ): List<RepoModule> = withContext(Dispatchers.IO) {
-        val url = "$BASE_URL/api/modules".toHttpUrl().newBuilder()
-            .addQueryParameter("page", page.toString())
-            .addQueryParameter("per_page", perPage.toString())
-            .apply {
-                if (kpm != null) addQueryParameter("kpm", if (kpm) "1" else "0")
-                if (search.isNotBlank()) addQueryParameter("search", search)
-            }
-            .build()
-        val body = getStrict(url.toString())
-        val root = JSONObject(body)
-        root.optString("error").takeIf { it.isNotBlank() }?.let { throw IOException(it) }
-        val array = root.optJSONArray("modules") ?: JSONArray()
-        (0 until array.length()).mapNotNull { index ->
-            val obj = array.optJSONObject(index) ?: return@mapNotNull null
-            val id = obj.optString("id")
-            if (id.isBlank()) null else RepoModule(
-                id = id,
-                kpm = obj.optBoolean("kpm", false),
-                author = obj.optString("author"),
-                description = obj.optString("description"),
-                stars = obj.optInt("stars", 0),
+        val entries = fetchCatalog(kpm == true)
+        val filtered = entries.filter { e ->
+            search.isBlank() ||
+                e.optString("name").contains(search, ignoreCase = true) ||
+                localizedDescription(e).contains(search, ignoreCase = true)
+        }
+        val start = (page - 1).coerceAtLeast(0) * perPage
+        filtered.drop(start).take(perPage).map { e ->
+            RepoModule(
+                id = e.optString("id"),
+                kpm = kpm == true,
+                author = "",
+                description = localizedDescription(e),
+                stars = 0,
             )
         }
     }
@@ -110,21 +107,20 @@ object ModuleRepo {
     suspend fun moduleDoc(module: RepoModule): RepoModuleDoc? = moduleDoc(module.id, module.kpm)
 
     suspend fun moduleDoc(id: String, kpm: Boolean): RepoModuleDoc? = withContext(Dispatchers.IO) {
-        val url = "$BASE_URL/m/$id/info".toHttpUrl().newBuilder()
-            .apply { if (kpm) addQueryParameter("kpm", "1") }
-            .build()
-        val body = get(url.toString()) ?: return@withContext null
-        parseDoc(body)
+        entryById["$kpm:$id"]?.let { parseEntryDoc(it) }
     }
 
     /** Like [moduleDoc], but keeps the reason a document is not usable. */
     suspend fun moduleDocResult(id: String, kpm: Boolean): ModuleDocResult =
         withContext(Dispatchers.IO) {
-            val url = "$BASE_URL/m/$id/info".toHttpUrl().newBuilder()
-                .apply { if (kpm) addQueryParameter("kpm", "1") }
-                .build()
-            val body = get(url.toString()) ?: return@withContext ModuleDocResult(null)
-            parseDocResult(body)
+            val entry = entryById["$kpm:$id"]
+                ?: return@withContext ModuleDocResult(null, unavailable = true)
+            val doc = parseEntryDoc(entry)
+                ?: return@withContext ModuleDocResult(null, unavailable = true)
+            if (doc.version.isBlank() && doc.downloadUrl.isBlank()) {
+                return@withContext ModuleDocResult(null, unavailable = true)
+            }
+            ModuleDocResult(doc)
         }
 
     /**
@@ -132,11 +128,7 @@ object ModuleRepo {
      * falling back to the repository's own relay.
      *
      * The relay is the fallback rather than the primary because a direct download
-     * costs the repository nothing and is one hop shorter. It is also the reason
-     * the fallback exists at all: authors publish `http://` links, and the app's
-     * network policy refuses cleartext before a byte is exchanged, so those links
-     * can only be served by the relay. Such an address is skipped rather than
-     * retried as `https`, which is what a host may or may not serve.
+     * costs the repository nothing and is one hop shorter.
      */
     suspend fun downloadModuleFile(
         id: String,
@@ -162,73 +154,16 @@ object ModuleRepo {
         return null
     }
 
-    /**
-     * The repository's relay address for a module's file: the service streams the
-     * bytes its document points at, so a client that cannot reach the author's
-     * host (or may not, over cleartext) can still download the module.
-     */
+    /** The repository's relay address for a module's file: the entry's own download. */
     fun downloadUrl(id: String, kpm: Boolean): String =
-        "$BASE_URL/m/$id/download.zip" + if (kpm) "?kpm=1" else ""
+        entryById["$kpm:$id"]?.let { primaryDownload(it) }.orEmpty()
 
-    /** Parses a `module.json` document; null when it is not valid JSON. */
+    /** Parses a module document; null when it is not valid JSON. */
     fun parseDoc(body: String): RepoModuleDoc? = runCatching {
         val obj = JSONObject(body)
         if (obj.has("error")) return null
-        parseDocObject(obj)
+        parseEntryDoc(obj)
     }.onFailure { Log.w(TAG, "parse module document failed", it) }.getOrNull()
-
-    private fun parseDocResult(body: String): ModuleDocResult = runCatching {
-        val obj = JSONObject(body)
-        val error = obj.optString("error")
-        if (error.isNotBlank()) {
-            return ModuleDocResult(null, error, unavailable = true)
-        }
-        val doc = parseDocObject(obj) ?: return ModuleDocResult(null, unavailable = true)
-        if (doc.version.isBlank() && doc.downloadUrl.isBlank()) {
-            return ModuleDocResult(null, unavailable = true)
-        }
-        ModuleDocResult(doc)
-    }.onFailure { Log.w(TAG, "parse module document failed", it) }
-        .getOrElse { ModuleDocResult(null) }
-
-    private fun parseDocObject(obj: JSONObject): RepoModuleDoc? {
-        val moduleId = obj.optString("moduleid").ifBlank { obj.optString("module_id") }
-        val name = obj.optString("modulename").ifBlank { moduleId }
-        if (moduleId.isBlank() && name.isBlank()) return null
-        return RepoModuleDoc(
-            moduleId = moduleId,
-            name = name,
-            version = obj.optString("version"),
-            versionCode = if (obj.has("VersionCode")) obj.optInt("VersionCode") else obj.optInt("versionCode"),
-            license = obj.optString("license"),
-            authors = obj.optJSONArray("authors").toStringList(),
-            metamodule = obj.optBoolean("metamodule", false),
-            sourceUrl = obj.optString("sourceUrl"),
-            downloadUrl = obj.optString("downloadUrl").ifBlank { obj.optString("download_url") }.trim(),
-            summary = obj.optJSONObject("summary").toStringMap(),
-            description = obj.optJSONObject("description").toStringMap(),
-        )
-    }
-
-    /**
-     * Renders a star count the way the repository's own pages do — `7`, `99`,
-     * `120`, `4.3k`, `12k`, `990k`, `1.2M` — so the app and the site never show
-     * two different numbers for the same module. The value is already rounded to
-     * two significant digits by the service; this only picks the suffix.
-     */
-    fun formatStars(stars: Int): String = when {
-        stars < 1000 -> stars.toString()
-        stars < 1_000_000 -> {
-            val thousands = stars / 1000.0
-            if (thousands >= 100) "${thousands.roundToInt()}k" else "${trimZero(thousands)}k"
-        }
-        else -> trimZero(stars / 1_000_000.0) + "M"
-    }
-
-    private fun trimZero(value: Double): String {
-        val tenths = (value * 10).roundToInt()
-        return if (tenths % 10 == 0) (tenths / 10).toString() else "%.1f".format(Locale.ROOT, tenths / 10.0)
-    }
 
     /**
      * Whether [remote] is a release other than the installed one. A version code
@@ -239,6 +174,77 @@ object ModuleRepo {
             return remote.versionCode > installedVersionCode
         }
         return remote.version.isNotBlank() && remote.version != installedVersion
+    }
+
+    /**
+     * Renders a star count the way the repository's own pages do — `7`, `99`,
+     * `120`, `4.3k`, `12k`, `990k`, `1.2M` — so the app and the site never show
+     * two different numbers for the same module.
+     */
+    fun formatStars(stars: Int): String = when {
+        stars < 1000 -> stars.toString()
+        stars < 1_000_000 -> {
+            val thousands = stars / 1000.0
+            if (thousands >= 100) "${thousands.roundToInt()}k" else "${trimZero(thousands)}k"
+        }
+        else -> trimZero(stars / 1_000_000.0) + "M"
+    }
+
+    /** Fetches the catalogue for one category and indexes its entries by id. */
+    private suspend fun fetchCatalog(kpm: Boolean): List<JSONObject> = withContext(Dispatchers.IO) {
+        val type = if (kpm) "kpm" else "apm"
+        val lang = if (Locale.getDefault().language == "zh") "zh" else "en"
+        val url = BASE_URL.toHttpUrl().newBuilder()
+            .addQueryParameter("type", type)
+            .addQueryParameter("lang", lang)
+            .build()
+        val body = getStrict(url.toString())
+        val array = JSONArray(body)
+        val list = (0 until array.length()).mapNotNull { array.optJSONObject(it) }
+        list.forEach { entryById["$kpm:${it.optString("id")}"] = it }
+        list
+    }
+
+    /** Builds a [RepoModuleDoc] from a catalogue entry (or a raw module.json). */
+    private fun parseEntryDoc(obj: JSONObject): RepoModuleDoc? {
+        val moduleId = obj.optString("id").ifBlank { obj.optString("moduleid").ifBlank { obj.optString("module_id") } }
+        val name = obj.optString("name").ifBlank { obj.optString("modulename").ifBlank { moduleId } }
+        if (moduleId.isBlank() && name.isBlank()) return null
+        val description = obj.optString("description")
+        val descriptionEn = obj.optString("description_en")
+        return RepoModuleDoc(
+            moduleId = moduleId,
+            name = name,
+            version = obj.optString("version"),
+            versionCode = if (obj.has("VersionCode")) obj.optInt("VersionCode") else obj.optInt("versionCode"),
+            license = obj.optString("license"),
+            authors = obj.optJSONArray("authors").toStringList(),
+            metamodule = obj.optBoolean("metamodule", false),
+            sourceUrl = obj.optString("sourceUrl"),
+            downloadUrl = primaryDownload(obj),
+            summary = mapOf("zh" to description, "en" to descriptionEn),
+            description = mapOf("zh" to description, "en" to descriptionEn),
+        )
+    }
+
+    /** Picks the primary download address: direct url, then download_url, then mirrors. */
+    private fun primaryDownload(obj: JSONObject): String {
+        obj.optString("url").takeIf { it.isNotBlank() }?.let { return it }
+        obj.optString("download_url").takeIf { it.isNotBlank() }?.let { return it }
+        val mirrors = obj.optJSONArray("download_mirrors")
+        if (mirrors != null && mirrors.length() > 0) return mirrors.optString(0)
+        return ""
+    }
+
+    private fun localizedDescription(e: JSONObject): String {
+        val zh = e.optString("description")
+        val en = e.optString("description_en")
+        return if (Locale.getDefault().language == "zh") zh.ifBlank { en } else en.ifBlank { zh }
+    }
+
+    private fun trimZero(value: Double): String {
+        val tenths = (value * 10).roundToInt()
+        return if (tenths % 10 == 0) (tenths / 10).toString() else "%.1f".format(Locale.ROOT, tenths / 10.0)
     }
 
     private fun localized(texts: Map<String, String>, locale: Locale): String {
@@ -255,26 +261,8 @@ object ModuleRepo {
             response.body.string()
         }
 
-    private fun get(url: String): String? = runCatching {
-        apApp.okhttpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->
-            if (!response.isSuccessful) {
-                Log.w(TAG, "GET $url -> ${response.code}")
-                null
-            } else {
-                response.body.string()
-            }
-        }
-    }.onFailure { Log.w(TAG, "GET $url failed", it) }.getOrNull()
-
     private fun JSONArray?.toStringList(): List<String> {
         if (this == null) return emptyList()
         return (0 until length()).mapNotNull { optString(it).takeIf { value -> value.isNotBlank() } }
-    }
-
-    private fun JSONObject?.toStringMap(): Map<String, String> {
-        if (this == null) return emptyMap()
-        return keys().asSequence()
-            .mapNotNull { key -> optString(key).takeIf { it.isNotBlank() }?.let { key to it } }
-            .toMap()
     }
 }
