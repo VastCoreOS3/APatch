@@ -67,13 +67,16 @@ fun getSecurityPatch(): String = Build.VERSION.SECURITY_PATCH.orEmpty()
  * vendor properties, and returns an empty string when nothing is known.
  */
 fun getOsVersion(): String {
-    // HyperOS
-    getSystemPropertyString("ro.mi.os.version.name")?.let { return it }
-    getSystemPropertyString("ro.mi.os.version.incremental")
-        ?.removePrefix("OS")
-        ?.trim()
-        ?.takeIf { it.isNotEmpty() }
-        ?.let { return it }
+    listOf(
+        "ro.mi.os.version.incremental",
+        "ro.mi.os.version.name"
+    ).mapNotNull { key ->
+        getSystemPropertyString(key)
+            ?.removePrefix("HyperOS")
+            ?.removePrefix("OS")
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+    }.maxByOrNull { it.length }?.let { return it }
 
     // MIUI
     getSystemPropertyString("ro.miui.ui.version.name")?.let { name ->
