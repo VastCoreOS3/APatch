@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -154,6 +155,8 @@ fun readAppThemeSettings(prefs: SharedPreferences): AppThemeSettings = AppThemeS
     colorSpec = prefs.getString("color_spec", "SPEC_2025") ?: "SPEC_2025",
 )
 
+val LocalIsDarkTheme = staticCompositionLocalOf { false }
+
 @Composable
 fun APatchAppTheme(
     settings: AppThemeSettings,
@@ -167,7 +170,12 @@ fun APatchAppTheme(
         }
     }
 
-    CompositionLocalProvider(LocalUiMode provides settings.uiMode) {
+    val darkTheme = isInDarkTheme(settings.colorMode)
+
+    CompositionLocalProvider(
+        LocalUiMode provides settings.uiMode,
+        LocalIsDarkTheme provides darkTheme,
+    ) {
         when (settings.uiMode) {
             UiMode.Miuix -> APatchTheme(
                 colorMode = settings.colorMode,
