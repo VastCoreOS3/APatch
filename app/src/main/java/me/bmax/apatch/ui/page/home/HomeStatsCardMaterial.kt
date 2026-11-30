@@ -108,7 +108,7 @@ internal fun KStatusCardMaterial(
                 contentDescription = cardState.iconDesc,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .offset(x = 24.dp, y = 24.dp)
+                    .offset(x = 50.dp, y = 30.dp)
                     .size(150.dp),
                 tint = contentColor.copy(alpha = 0.15f)
             )
