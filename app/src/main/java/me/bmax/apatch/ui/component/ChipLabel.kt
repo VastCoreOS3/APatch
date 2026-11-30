@@ -12,11 +12,6 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 fun ChipLabel(text: String) {
-    ChipLabelMiuix(text)
-}
-
-@Composable
-private fun ChipLabelMiuix(text: String) {
     MiuixSurface(
         shape = RoundedCornerShape(4.dp),
         color = MiuixTheme.colorScheme.tertiaryContainer
