@@ -153,7 +153,8 @@ internal fun KStatusCardMaterial(
                         LabelText(
                             label = it,
                             containerColor = contentColor.copy(alpha = 0.12f),
-                            contentColor = contentColor
+                            contentColor = contentColor,
+                            fontSize = 12.sp
                         )
                     }
                 }
