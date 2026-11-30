@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
@@ -318,9 +319,30 @@ private fun InfoCard(state: HomeUiState) {
                     )
                 }
             )
+            if (state.osVersion.isNotBlank()) {
+                InfoRow(
+                    title = stringResource(R.string.home_os_version),
+                    content = state.osVersion,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Filled.SystemUpdate,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                )
+            }
             InfoRow(
-                title = stringResource(R.string.home_system_version),
-                content = state.androidVersion,
+                title = stringResource(R.string.home_android_version),
+                content = if (state.androidSecurityPatch.isBlank()) {
+                    state.androidVersion
+                } else {
+                    stringResource(
+                        R.string.home_android_version_with_patch,
+                        state.androidVersion,
+                        state.androidSecurityPatch
+                    )
+                },
                 icon = {
                     Icon(
                         imageVector = Icons.Filled.Android,
