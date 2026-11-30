@@ -295,6 +295,7 @@
     <string name="about_telegram_group">Telegram group</string>
     <string name="about_telegram_group_summary">Join our community for discussions</string>
     <string name="about_powered_by">Powered by %1$s</string>
+    <string name="about_section_intro">Overview</string>
     <string name="crash_handle_title">App crashed…</string>
     <string name="crash_handle_copy">Copy crash log</string>
     <string name="crash_handle_copied">Crash log copied to clipboard.</string>

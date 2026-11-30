@@ -188,6 +188,7 @@
     <string name="kpm_control">控制</string>
     <string name="about_telegram_group">Telegram 群組</string>
     <string name="about_powered_by">由 %1$s 提供支援</string>
+    <string name="about_section_intro">簡介</string>
     <string name="kpm_control_dialog_content">輸入控制參數：</string>
     <string name="settings_night_theme_enabled">啟用深色主題</string>
     <string name="settings_use_system_color_theme_summary">使用由系統根據月前桌布生成的顏色主題</string>

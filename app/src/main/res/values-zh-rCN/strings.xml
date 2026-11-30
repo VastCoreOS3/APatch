@@ -259,6 +259,7 @@
     <string name="about_telegram_channel">Telegram 频道</string>
     <string name="about_telegram_group">Telegram 群组</string>
     <string name="about_powered_by">由 %1$s 强力驱动</string>
+    <string name="about_section_intro">简介</string>
     <string name="apm_action">执行</string>
     <string name="crash_handle_title">应用崩溃了…</string>
     <string name="crash_handle_copy">复制崩溃日志</string>
