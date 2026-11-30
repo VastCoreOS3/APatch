@@ -250,10 +250,14 @@ private fun InfoCard(state: HomeUiState) {
     fun InfoRow(
         title: String,
         content: String,
-        bottomPadding: Dp = 24.dp,
         icon: @Composable () -> Unit
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Box(
                 modifier = Modifier.width(40.dp),
                 contentAlignment = Alignment.Center
@@ -271,17 +275,14 @@ private fun InfoCard(state: HomeUiState) {
                 Text(
                     text = content,
                     fontSize = MiuixTheme.textStyles.body2.fontSize,
-                    color = colorScheme.onSurfaceVariantSummary,
-                    modifier = Modifier.padding(top = 2.dp, bottom = bottomPadding)
+                    color = colorScheme.onSurfaceVariantSummary
                 )
             }
         }
     }
     Card {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
+            modifier = Modifier.fillMaxWidth()
         ) {
             if (state.kpState != APApplication.State.UNKNOWN_STATE) {
                 InfoRow(
@@ -343,7 +344,6 @@ private fun InfoCard(state: HomeUiState) {
             InfoRow(
                 title = stringResource(R.string.home_selinux_status),
                 content = selinuxText,
-                bottomPadding = 0.dp,
                 icon = {
                     Icon(
                         imageVector = Icons.Filled.Security,
