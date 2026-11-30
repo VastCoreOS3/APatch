@@ -15,7 +15,7 @@ fun LabelText(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = contentColorFor(containerColor),
-    fontSize: TextUnit = TextUnit.Unspecified
+    fontSize: TextUnit? = null
 ) {
     when(LocalUiMode.current) {
         UiMode.Miuix -> LabelTextMiuix(
