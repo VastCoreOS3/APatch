@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,18 +14,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Refresh
@@ -56,7 +51,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -194,7 +188,6 @@ fun HomeScreenMaterial(
                 UpdateCardMaterial(uiState)
             }
             InfoCardMaterial(uiState)
-            LearnMoreCardMaterial()
         }
     }
 }
@@ -326,7 +319,6 @@ private fun InfoRowMaterial(
 
 @Composable
 private fun InfoCardMaterial(state: HomeUiState) {
-    val iconTint = MaterialTheme.colorScheme.secondaryContainer
     SegmentedColumn(contentPadding = PaddingValues(0.dp)) {
         if (state.kpState != APApplication.State.UNKNOWN_STATE) {
             item { shape ->
@@ -336,7 +328,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                             Icon(
                                 imageVector = Icons.Filled.Tag,
                                 contentDescription = null,
-                                tint = iconTint,
                                 modifier = Modifier.size(20.dp)
                             )
                         },
@@ -353,7 +344,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                         Icon(
                             imageVector = Icons.Filled.PhoneAndroid,
                             contentDescription = null,
-                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -369,7 +359,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                         Icon(
                             imageVector = Icons.Filled.Memory,
                             contentDescription = null,
-                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -385,7 +374,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                         Icon(
                             imageVector = Icons.Filled.Android,
                             contentDescription = null,
-                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -401,7 +389,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                         Image(
                             painter = painterResource(R.drawable.ic_fingerprint_24dp),
                             contentDescription = null,
-                            colorFilter = ColorFilter.tint(iconTint),
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -423,7 +410,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                         Icon(
                             Icons.Filled.Security,
                             null,
-                            tint = iconTint,
                             modifier = Modifier.size(20.dp)
                         )
                     },
@@ -431,57 +417,6 @@ private fun InfoCardMaterial(state: HomeUiState) {
                     content = selinuxText
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun LearnMoreCardMaterial() {
-    val uriHandler = LocalUriHandler.current
-    val url = "https://apatch.dev"
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { uriHandler.openUri(url) },
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceBright
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier.width(40.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Info,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.home_learn_apatch),
-                    style = MaterialTheme.typography.titleSmall
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.home_click_to_learn_apatch),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                imageVector = Icons.Filled.Link,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
