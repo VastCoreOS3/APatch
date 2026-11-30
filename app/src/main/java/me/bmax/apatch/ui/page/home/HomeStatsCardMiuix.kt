@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.dialog.rememberJailbreakSoftRebootDialog
+import me.bmax.apatch.ui.component.labeltext.LabelText
 import me.bmax.apatch.ui.navigation.LocalNavigator
 import me.bmax.apatch.ui.page.patch.PatchMode
 import me.bmax.apatch.ui.theme.isInDarkTheme
@@ -157,7 +158,7 @@ fun KStatusCard(
                         cardState.versionInfo?.let {
                             Text(
                                 modifier = Modifier.fillMaxWidth(),
-                                text = cardState.badge?.let { badge -> "$it - $badge" } ?: it,
+                                text = it,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                             )
@@ -168,6 +169,16 @@ fun KStatusCard(
                                 text = it,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (!isJailbreak) {
+                        cardState.badge?.let { badge ->
+                            LabelText(
+                                label = badge,
+                                containerColor = colorScheme.onSurface.copy(alpha = 0.12f),
+                                contentColor = colorScheme.onSurface
                             )
                         }
                     }
