@@ -4,7 +4,7 @@
 // 原始版权：Copyright 2026, compose-miuix-ui contributors（Apache-2.0）
 //
 // 与上游的差异：去掉 miuix-material 依赖（RuntimeShader / asBrush 在 miuix 0.9.4 中尚不存在），
-// 改用平台 android.graphics.RuntimeShader + ShaderBrush；去掉了 InstallerTheme / LocalWindowLayoutInfo
+// 改用平台 android.graphics.RuntimeShader + 原生 Paint 直接画；去掉了 InstallerTheme / LocalWindowLayoutInfo
 // 依赖，改为 isDark / isPad 入参；动画由 Modifier.Node 内的协程改为 composition 侧 withFrameNanos 驱动。
 
 package me.bmax.apatch.ui.effect
@@ -25,15 +25,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shader
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.asComposeShader
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
@@ -97,8 +96,6 @@ fun MiuixEffectBackground(
         }
     }
 
-    val brush = remember(painter) { FixedShaderBrush(painter.shader) }
-
     Box(
         modifier = modifier.drawBehind {
             drawRect(surface)
@@ -114,15 +111,13 @@ fun MiuixEffectBackground(
                 colorStage = colorStage.value,
                 animTime = frameTime,
             )
-            drawRect(brush, alpha = a)
+            drawIntoCanvas { canvas ->
+                painter.paint.alpha = (a.coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                canvas.nativeCanvas.drawRect(0f, 0f, size.width, size.height, painter.paint)
+            }
         },
         content = content,
     )
-}
-
-/** 把同一个原生 shader 包成 Brush；尺寸变化不需要重建。 */
-private class FixedShaderBrush(private val shader: android.graphics.Shader) : ShaderBrush() {
-    override fun createShader(size: Size): Shader = shader.asComposeShader()
 }
 
 enum class BgDevice { PHONE, PAD }
@@ -273,6 +268,11 @@ class BgPainter private constructor(val shader: android.graphics.RuntimeShader) 
                 BgPainter(shader)
             }.getOrNull()
         }
+    }
+
+    /** 直接复用同一个原生 Paint，避免每帧分配。 */
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        shader = this@BgPainter.shader
     }
 
     private val resolution = FloatArray(2)
