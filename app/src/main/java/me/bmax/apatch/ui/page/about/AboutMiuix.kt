@@ -130,7 +130,7 @@ fun AboutScreenMiuix() {
                         summary = stringResource(R.string.about_github_summary),
                         icon = painterResource(R.drawable.github)
                     ) {
-                        uriHandler.openUri("https://github.com/bmax121/APatch")
+                        uriHandler.openUri("https://github.com/LyraVoid/FolkLite")
                     }
 
                     LinkItem(
