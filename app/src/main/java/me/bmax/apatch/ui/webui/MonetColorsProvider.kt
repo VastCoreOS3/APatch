@@ -20,11 +20,6 @@ object MonetColorsProvider {
 
     @Composable
     fun UpdateCss() {
-        UpdateCssMiuix()
-    }
-
-    @Composable
-    private fun UpdateCssMiuix() {
         val colorScheme = MiuixTheme.colorScheme
 
         LaunchedEffect(colorScheme) {
