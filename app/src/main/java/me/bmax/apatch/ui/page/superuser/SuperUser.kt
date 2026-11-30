@@ -4,8 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 @Composable
 fun SuperUserScreen(
@@ -14,8 +12,5 @@ fun SuperUserScreen(
     isCurrentPage: Boolean = true,
     viewModel: SuperUserViewModel = viewModel()
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> SuperUserScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
-        UiMode.Material -> SuperUserScreenMaterial(bottomPadding, modifier, isCurrentPage, viewModel)
-    }
+    SuperUserScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
 }

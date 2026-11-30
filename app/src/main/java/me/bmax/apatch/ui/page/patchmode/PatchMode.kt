@@ -4,8 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 sealed class InstallMethod {
     data class SelectFile(@param:StringRes override val label: Int = R.string.mode_select_page_select_file) :
@@ -24,8 +22,5 @@ sealed class InstallMethod {
 
 @Composable
 fun PatchMode(viewModel: PatchModeViewModel = viewModel()) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> PatchModeMiuix(viewModel)
-        UiMode.Material -> PatchModeMaterial(viewModel)
-    }
+    PatchModeMiuix(viewModel)
 }

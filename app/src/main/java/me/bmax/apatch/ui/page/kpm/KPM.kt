@@ -4,8 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
 
 @Composable
 fun KPModuleScreen(
@@ -14,8 +12,5 @@ fun KPModuleScreen(
     isCurrentPage: Boolean = true,
     viewModel: KPModuleViewModel = viewModel()
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> KPModuleScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
-        UiMode.Material -> KPModuleScreenMaterial(bottomPadding, modifier, isCurrentPage, viewModel)
-    }
+    KPModuleScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
 }

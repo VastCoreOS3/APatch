@@ -13,9 +13,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.ui.LocalUiMode
 import me.bmax.apatch.ui.LocalModuleCounts
-import me.bmax.apatch.ui.UiMode
 import me.bmax.apatch.util.migrateStockBootBackup
 
 @Composable
@@ -42,10 +40,7 @@ fun HomeScreen(
             }
     }
 
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> HomeScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
-        UiMode.Material -> HomeScreenMaterial(bottomPadding, modifier, isCurrentPage, viewModel)
-    }
+    HomeScreenMiuix(bottomPadding, modifier, isCurrentPage, viewModel)
 }
 
 @Composable
