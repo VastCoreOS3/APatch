@@ -1,0 +1,6 @@
+<root>
+<a>esc dq \"q\"</a>
+<b>esc sq \'s\'</b>
+<c>esc nl line1\nline2</c>
+<d>plain "dq" 'sq'</d>
+</root>
