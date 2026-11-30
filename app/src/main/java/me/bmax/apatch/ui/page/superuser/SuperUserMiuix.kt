@@ -64,7 +64,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 
 @Composable
-fun SuperUserScreenMiuix(
+fun SuperUserScreen(
     bottomPadding: Dp,
     modifier: Modifier = Modifier,
     isCurrentPage: Boolean = true,
