@@ -51,7 +51,7 @@ import top.yukonga.miuix.kmp.basic.TopAppBar
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 
 @Composable
-fun SettingScreenMiuix(
+fun SettingScreen(
     bottomPadding: Dp,
     modifier: Modifier = Modifier,
     isCurrentPage: Boolean = true,
