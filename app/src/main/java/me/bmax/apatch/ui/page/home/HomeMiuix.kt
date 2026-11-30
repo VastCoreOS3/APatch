@@ -5,19 +5,27 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.InstallMobile
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,10 +34,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -240,23 +251,30 @@ private fun InfoCard(state: HomeUiState) {
     }
 
     @Composable
-    fun InfoText(
+    fun InfoRow(
         title: String,
         content: String,
-        bottomPadding: Dp = 24.dp
+        bottomPadding: Dp = 24.dp,
+        icon: @Composable () -> Unit
     ) {
-        Text(
-            text = title,
-            fontSize = MiuixTheme.textStyles.headline1.fontSize,
-            fontWeight = FontWeight.Medium,
-            color = colorScheme.onSurface
-        )
-        Text(
-            text = content,
-            fontSize = MiuixTheme.textStyles.body2.fontSize,
-            color = colorScheme.onSurfaceVariantSummary,
-            modifier = Modifier.padding(top = 2.dp, bottom = bottomPadding)
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            icon()
+            Spacer(Modifier.width(16.dp))
+            Column {
+                Text(
+                    text = title,
+                    fontSize = MiuixTheme.textStyles.headline1.fontSize,
+                    fontWeight = FontWeight.Medium,
+                    color = colorScheme.onSurface
+                )
+                Text(
+                    text = content,
+                    fontSize = MiuixTheme.textStyles.body2.fontSize,
+                    color = colorScheme.onSurfaceVariantSummary,
+                    modifier = Modifier.padding(top = 2.dp, bottom = bottomPadding)
+                )
+            }
+        }
     }
     Card {
         Column(
@@ -265,31 +283,79 @@ private fun InfoCard(state: HomeUiState) {
                 .padding(16.dp)
         ) {
             if (state.kpState != APApplication.State.UNKNOWN_STATE) {
-                InfoText(
+                InfoRow(
                     title = stringResource(R.string.home_su_path),
-                    content = state.suPath
+                    content = state.suPath,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Filled.Tag,
+                            contentDescription = null,
+                            tint = colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 )
             }
-            InfoText(
+            InfoRow(
                 title = stringResource(R.string.home_device_info),
                 content = state.deviceInfo,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.PhoneAndroid,
+                        contentDescription = null,
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             )
-            InfoText(
+            InfoRow(
                 title = stringResource(R.string.home_kernel),
-                content = state.kernelVersion
+                content = state.kernelVersion,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Memory,
+                        contentDescription = null,
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             )
-            InfoText(
+            InfoRow(
                 title = stringResource(R.string.home_system_version),
-                content = state.androidVersion
+                content = state.androidVersion,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Android,
+                        contentDescription = null,
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             )
-            InfoText(
+            InfoRow(
                 title = stringResource(R.string.home_fingerprint),
-                content = state.fingerprint
+                content = state.fingerprint,
+                icon = {
+                    Image(
+                        painter = painterResource(R.drawable.ic_fingerprint_24dp),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(colorScheme.primary),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             )
-            InfoText(
+            InfoRow(
                 title = stringResource(R.string.home_selinux_status),
                 content = selinuxText,
-                bottomPadding = 0.dp
+                bottomPadding = 0.dp,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Security,
+                        contentDescription = null,
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             )
         }
     }
