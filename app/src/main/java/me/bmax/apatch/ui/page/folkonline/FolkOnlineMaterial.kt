@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -169,26 +170,29 @@ fun FolkOnlineScreenMaterial(
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = {
-                    Text(
-                        text = titleText,
-                        modifier = Modifier.padding(start = 12.dp)
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null
+            Column {
+                LargeFlexibleTopAppBar(
+                    title = {
+                        Text(
+                            text = titleText,
+                            modifier = Modifier.padding(start = 12.dp)
                         )
-                    }
-                },
-                scrollBehavior = scrollBehavior
-            ) {
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = null
+                            )
+                        }
+                    },
+                    scrollBehavior = scrollBehavior
+                )
                 AppSearchBar(
                     query = uiState.search,
                     onQueryChange = viewModel::onSearchChange,
@@ -207,7 +211,8 @@ fun FolkOnlineScreenMaterial(
                     modifier = Modifier
                         .padding(top = paddingValues.calculateTopPadding())
                         .align(Alignment.TopCenter),
-                    state = pullRefreshState
+                    state = pullRefreshState,
+                    isRefreshing = uiState.isRefreshing
                 )
             }
         ) {
