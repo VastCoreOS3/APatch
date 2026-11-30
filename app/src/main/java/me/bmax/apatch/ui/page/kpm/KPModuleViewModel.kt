@@ -1,16 +1,12 @@
 package me.bmax.apatch.ui.page.kpm
 
 import android.net.Uri
-import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,11 +18,8 @@ import me.bmax.apatch.data.repository.KPModuleRepository
 import me.bmax.apatch.data.repository.KPModuleRepositoryImpl
 import me.bmax.apatch.ui.page.home.ModuleCountsRefresher
 import me.bmax.apatch.util.HanziToPinyin
-import me.bmax.apatch.util.ModuleRepo
 import java.text.Collator
 import java.util.Locale
-
-private const val UPDATE_CACHE_TTL_MS = 5 * 60 * 1000L
 
 class KPModuleViewModel(
     private val moduleRepo: KPModuleRepository = KPModuleRepositoryImpl
@@ -34,16 +27,7 @@ class KPModuleViewModel(
     private val _uiState = MutableStateFlow(KPModuleUiState())
     val uiState = _uiState.asStateFlow()
 
-    private data class CachedUpdate(
-        val checkedAt: Long,
-        val storedVersion: String,
-        val update: KPModel.KpmUpdateInfo?
-    )
-
-    private val updateCache = mutableMapOf<String, CachedUpdate>()
-
     private var fetchJob: Job? = null
-    private var updateJob: Job? = null
     private var searchJob: Job? = null
 
     private val staticCollator = Collator.getInstance(Locale.getDefault())
@@ -63,16 +47,14 @@ class KPModuleViewModel(
     }
 
     /**
-     * Single entry point for the screens' visibility/resume triggers. Refreshes the
-     * repository update info when the list is already loaded, otherwise reloads it.
+     * Single entry point for the screens' visibility/resume triggers. Reloads the
+     * list when it has not been loaded yet or previously failed.
      */
     fun loadIfNeeded() {
         val state = _uiState.value
         if (state.isRefreshing) return
         if (!state.hasLoaded || state.error != null) {
             fetchModuleList()
-        } else {
-            refreshOnlineUpdates()
         }
     }
 
@@ -107,7 +89,6 @@ class KPModuleViewModel(
         _uiState.update {
             it.copy(modules = modules, hasLoaded = true, error = null).withVisibleModules()
         }
-        refreshOnlineUpdates()
     }
 
     suspend fun loadModule(uri: Uri): Int {
@@ -180,50 +161,6 @@ class KPModuleViewModel(
         } finally {
             _uiState.update { it.copy(isRefreshing = false) }
         }
-    }
-
-    fun refreshOnlineUpdates() {
-        // Serialize update checks: the cache below is a plain map and the previous
-        // check would otherwise race with this one.
-        updateJob?.cancel()
-        updateJob = viewModelScope.launch {
-            val installed = _uiState.value.modules.filter {
-                it.installed && it.loadSource != "embedded" && it.moduleId.isNotBlank()
-            }
-            if (installed.isEmpty()) {
-                _uiState.update { it.copy(updates = emptyMap()) }
-                return@launch
-            }
-            _uiState.update { it.copy(updates = checkOnlineUpdates(installed)) }
-        }
-    }
-
-    private suspend fun checkOnlineUpdates(
-        installed: List<KPModel.KPMInfo>
-    ): Map<String, KPModel.KpmUpdateInfo> = coroutineScope {
-        val now = SystemClock.elapsedRealtime()
-        installed
-            .map { module ->
-                async {
-                    val id = module.moduleId
-                    val stored = module.storedVersion.ifBlank { module.version }
-                    val cached = updateCache[id]
-                    if (cached != null && cached.storedVersion == stored &&
-                        now - cached.checkedAt < UPDATE_CACHE_TTL_MS
-                    ) {
-                        return@async cached.update?.let { id to it }
-                    }
-                    val doc = runCatching { ModuleRepo.moduleDoc(id, kpm = true) }.getOrNull()
-                    val update = doc?.takeIf {
-                        it.version.isNotBlank() && it.downloadUrl.isNotBlank() && it.version != stored
-                    }?.let { KPModel.KpmUpdateInfo(it.version, it.downloadUrl) }
-                    updateCache[id] = CachedUpdate(now, stored, update)
-                    update?.let { id to it }
-                }
-            }
-            .awaitAll()
-            .filterNotNull()
-            .toMap()
     }
 
     fun openControlDialog(module: KPModel.KPMInfo) {
