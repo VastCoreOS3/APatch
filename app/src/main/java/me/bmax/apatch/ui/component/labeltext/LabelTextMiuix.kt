@@ -21,7 +21,7 @@ fun LabelTextMiuix(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = contentColorFor(containerColor),
-    fontSize: TextUnit = TextUnit.Unspecified
+    fontSize: TextUnit? = null
 ) {
     Box(
         modifier = Modifier
@@ -36,7 +36,7 @@ fun LabelTextMiuix(
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
             text = label,
             color = contentColor,
-            fontSize = fontSize.takeIf { it.isSpecified } ?: 9.sp,
+            fontSize = fontSize ?: 9.sp,
             fontWeight = FontWeight(750),
             maxLines = 1,
             softWrap = false
