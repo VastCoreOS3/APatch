@@ -25,8 +25,6 @@
     <string name="about">பற்றி</string>
     <string name="settings_global_namespace_mode">உலகளாவிய பெயர்வெளி பயன்முறை</string>
     <string name="settings_global_namespace_mode_summary">அனைத்து ரூட் அமர்வுகளும் உலகளாவிய மவுண்ட் பெயர்வெளியைப் பயன்படுத்துகின்றன</string>
-    <string name="settings_check_update">புதுப்பிப்பைச் சரிபார்க்கவும்</string>
-    <string name="settings_check_update_summary">பயன்பாட்டைத் திறக்கும்போது புதுப்பிப்புகளை தானாகவே சரிபார்க்கவும்</string>
     <string name="home_learn_apatch">அப்பாச்சி கற்றுக்கொள்ளுங்கள்</string>
     <string name="home_click_to_learn_apatch">அப்பாட்சின் நற்பொருத்தங்கள் மற்றும் எவ்வாறு பயன்படுத்துவது என்பது பற்றி அறிக</string>
     <string name="send_log">பதிவுகள் அனுப்பவும்</string>
@@ -147,7 +145,6 @@
     <string name="apm_action">செயல்</string>
     <string name="enable_web_debugging">வெப்வியூ பிழைத்திருத்தத்தை இயக்கவும்</string>
     <string name="enable_web_debugging_summary">WebUI ஐ பிழைத்திருத்த பயன்படுத்தலாம். தேவைப்படும்போது மட்டுமே இயக்கவும்.</string>
-    <string name="home_new_apatch_found">புதிய பதிப்பு %s கிடைக்கின்றன, மேம்படுத்த சொடுக்கு செய்க.</string>
     <string name="mode_select_page_title">நிறுவவும்</string>
     <string name="mode_select_page_patch_and_install">இணைப்பு மற்றும் நிறுவவும்</string>
     <string name="mode_select_page_select_file">இணைப்புக்கு துவக்க படத்தைத் தேர்ந்தெடுக்கவும்</string>

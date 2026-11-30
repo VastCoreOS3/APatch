@@ -124,14 +124,11 @@
     <string name="settings_clear_super_key_dialog">Ви дійсно хочете продовжити?</string>
     <string name="kpatch_version_update">Версія: %1$s -&gt; %2$s</string>
     <string name="home_kpatch_info_title">Інфо</string>
-    <string name="settings_check_update_summary">Автоматично перевіряти оновлення при відкритті застосунку</string>
     <string name="success">Успішно</string>
     <string name="failure">Помилка</string>
-    <string name="settings_check_update">Перевірити наявність оновлень</string>
     <string name="patch_mode_install_to_next_slot">Режим: встановлення в неактивний слот (після OTA)</string>
     <string name="hide_apatch_manager_summary">Встановіть проксі-додаток із випадковим ідентифікатором пакета та власною міткою додатка</string>
     <string name="enable_web_debugging_summary">Можна використовувати для налагодження WebUI. Увімкніть лише за потреби.</string>
-    <string name="home_new_apatch_found">Доступна нова версія %s, натисніть, щоб оновити.</string>
     <string name="home_install_unknown_summary">Натисніть щоб встановити</string>
     <string name="mode_select_page_patch_and_install">Виправте та встановіть</string>
     <string name="home_device_info">Пристрій</string>

@@ -137,7 +137,6 @@
     <string name="setting_reset_su_new_path">Jalur penuh baru</string>
     <string name="setting_reset_su_path">Reset jalur su</string>
     <string name="patch_mode_install_to_next_slot">Mode: Instal ke slot nonaktif (Setelah OTA)</string>
-    <string name="settings_check_update_summary">Otomatis memeriksa pembaruan saat membuka manajer</string>
     <string name="apm_webui_open">Buka</string>
     <string name="home_more_menu_about">Tentang</string>
     <string name="mode_select_page_patch_and_install">Patch dan pasang</string>
@@ -151,12 +150,10 @@
     <string name="home_dialog_uninstall_title">Copot</string>
     <string name="home_dialog_uninstall_ap_only">Hapus AndroidPatch</string>
     <string name="home_dialog_uninstall_all">Copot semua</string>
-    <string name="settings_check_update">Periksa pembaruan</string>
     <string name="home_install_unknown_summary">Klik untuk menginstal</string>
     <string name="home_device_info">Perangkat</string>
     <string name="home_system_version">Versi Sistem</string>
     <string name="enable_web_debugging_summary">Dapat digunakan untuk men-debug WebUI. Harap aktifkan hanya bila diperlukan.</string>
-    <string name="home_new_apatch_found">Versi terbaru %s tersedia, klik untuk memperbarui.</string>
     <string name="kpm_control_failed">Operasi gagal!</string>
     <string name="settings_night_mode_follow_sys_summary">Beralih secara otomatis ke tema gelap berdasarkan bawaan sistem</string>
     <string name="settings_night_theme_enabled">Aktifkan tema gelap</string>

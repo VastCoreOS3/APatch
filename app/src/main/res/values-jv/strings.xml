@@ -95,7 +95,6 @@
     <string name="home_more_menu_about">Tentang</string>
     <string name="home_more_menu_feedback_or_suggestion">Tanggapan utawa saran</string>
     <string name="home_need_update">Versi anyar kasedhiya</string>
-    <string name="home_new_apatch_found">Versi anyar %s kasedhiya, klik kanggo upgrade.</string>
     <string name="home_not_installed">Durung dipasang</string>
     <string name="home_patch_next_step">Langkah sabanjure</string>
     <string name="home_patch_set_key_desc">Mung kredensial kanggo KernelPatch</string>
@@ -193,8 +192,6 @@
     <string name="setting_reset_su_new_path">Dalan lengkap anyar</string>
     <string name="setting_reset_su_path">Reset path su</string>
     <string name="settings_app_language">Basa</string>
-    <string name="settings_check_update">Priksa pembaruan</string>
-    <string name="settings_check_update_summary">Kanthi otomatis mriksa pembaruan nalika mbukak aplikasi</string>
     <string name="settings_clear_super_key_dialog">Apa sampeyan pancen pengin nerusake?</string>
     <string name="settings_custom_color_theme">Tema werna</string>
     <string name="settings_global_namespace_mode">Mode namespace global</string>

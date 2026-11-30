@@ -136,8 +136,6 @@
     <string name="setting_reset_su_new_path">Yeni tam yol</string>
     <string name="success">Başarılı</string>
     <string name="failure">Başarısız</string>
-    <string name="home_new_apatch_found">Yeni sürüm var: %s, Yükseltmek için tıklayın</string>
-    <string name="settings_check_update">Güncellemeleri denetle</string>
     <string name="patch_mode_install_to_next_slot">"Mod: Aktif olmayan yuvaya kur (OTA\'dan sonra)"</string>
     <string name="mode_select_page_patch_and_install">Yama ve Kur</string>
     <string name="mode_select_page_select_file">Yama yapılacak bir boot (önyükleme) imajı seçin.</string>
@@ -148,7 +146,6 @@
     <string name="mode_select_page_install_inactive_slot_warning">Aygıtınız yeniden başlatıldıktan sonra geçerli etkin olmayan yuvaya önyükleme yapmaya **ZORLANACAK**!
 \nBu seçeneği yalnızca OTA tamamlandıktan sonra kullanın.
 \nDevam edilsin mi?</string>
-    <string name="settings_check_update_summary">Uygulama açıldığında güncellemeleri otomatik olarak denetle</string>
     <string name="apm_webui_open">Aç</string>
     <string name="enable_web_debugging">Web Görünümü Hata Ayıklamayı Etkinleştir</string>
     <string name="enable_web_debugging_summary">Web arayüzünde hata ayıklamak için kullanılabilir, lütfen yalnızca gerektiğinde etkinleştirin.</string>

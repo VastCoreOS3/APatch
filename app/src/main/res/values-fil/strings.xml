@@ -135,7 +135,6 @@
     <string name="home_kpatch_version">Bersyon ng KernelPatch</string>
     <string name="home_more_menu_about">Tungkol</string>
     <string name="home_more_menu_feedback_or_suggestion">Feedback o suhestiyon</string>
-    <string name="home_new_apatch_found">May bagong bersyon na %s na available, i-click para i-upgrade.</string>
     <string name="home_system_version">Bersyon ng system</string>
     <string name="indigo_theme">Indigo</string>
     <string name="kpatch_shadow_path_title">kpatch</string>
@@ -206,8 +205,6 @@
     <string name="search_modules">Maghanap ng mga module</string>
     <string name="setting_reset_su_new_path">Bagong buong path</string>
     <string name="setting_reset_su_path">I-reset ang su path</string>
-    <string name="settings_check_update">Suriin ang mga update</string>
-    <string name="settings_check_update_summary">Awtomatikong suriin ang mga update kapag binuksan ang app</string>
     <string name="settings_custom_color_theme">Tema ng kulay</string>
     <string name="settings_night_mode_follow_sys">Sundin ang dark theme ng system</string>
     <string name="settings_night_mode_follow_sys_summary">Awtomatikong lumipat sa dark theme batay sa mga setting ng system</string>

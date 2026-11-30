@@ -72,7 +72,6 @@
     <string name="yellow_theme">Dzeltens</string>
     <string name="about_app_version">Versija %1$s</string>
     <string name="lime_theme">Dzeltenzaļa, laima</string>
-    <string name="settings_check_update">Pārbaudīt atjauninājumu</string>
     <string name="settings_clear_super_key_dialog">Vai tiešām vēlaties turpināt?</string>
     <string name="about_app_desc">Kodola root risinājums tikai ar apgrieztu kodola attēlu, nodrošinot sistēmas moduļa montēšanas un kodola funkciju pārtveršanas iespēju.</string>
     <string name="about_github" translatable="false">GitHub</string>
@@ -129,7 +128,6 @@
     <string name="home_kpatch_version">KernelPatch versija</string>
     <string name="home_learn_apatch">Uzziniet par APatch</string>
     <string name="home_more_menu_feedback_or_suggestion">Atsauksme vai ierosinājums</string>
-    <string name="home_new_apatch_found">Pieejama jauna versija %s, noklikšķiniet, lai atjauninātu.</string>
     <string name="home_patch_next_step">Nākamais solis</string>
     <string name="home_patch_set_key_desc">Vienīgais akreditācijas līdzeklis KernelPatch</string>
     <string name="home_selinux_status_enforcing">Piespiedu</string>
@@ -200,7 +198,6 @@
     <string name="send_log">Nosūtīt žurnālus</string>
     <string name="setting_reset_su_new_path">Jauns pilns ceļš</string>
     <string name="setting_reset_su_path">Atiestatīt su ceļu</string>
-    <string name="settings_check_update_summary">Atverot lietotni, automātiski pārbaudīt atjauninājumus</string>
     <string name="settings_custom_color_theme">Krāsu tēma</string>
     <string name="settings_global_namespace_mode">Globālā nosaukumvietas režīms</string>
     <string name="settings_global_namespace_mode_summary">Visas root sesijas izmanto globālo montēšanas nosaukumvietu</string>

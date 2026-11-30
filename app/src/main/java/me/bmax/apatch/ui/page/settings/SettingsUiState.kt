@@ -18,7 +18,6 @@ data class SettingsUiState(
     val sucompatEnabled: Boolean = false,
     val selinuxHideEnabled: Boolean = false,
     val enableWebDebugging: Boolean = false,
-    val checkUpdate: Boolean = true,
     val cacheSize: Long = 0L,
     val currentLanguageIndex: Int = 0,
     val suPath: String = "",

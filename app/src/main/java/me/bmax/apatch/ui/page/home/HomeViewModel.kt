@@ -19,7 +19,6 @@ import me.bmax.apatch.data.repository.ApModuleRepository
 import me.bmax.apatch.data.repository.ApModuleRepositoryImpl
 import me.bmax.apatch.data.repository.KPModuleRepository
 import me.bmax.apatch.data.repository.KPModuleRepositoryImpl
-import me.bmax.apatch.util.checkNewVersion
 import me.bmax.apatch.util.getAndroidVersion
 import me.bmax.apatch.util.getDeviceInfo
 import me.bmax.apatch.util.getKernelRelease
@@ -86,11 +85,5 @@ class HomeViewModel(
         val jailbreak = isJailbreakMode()
         val suPath = Natives.suPath()
         _uiState.update { it.copy(selinux = seStatus, isJailbreak = jailbreak, suPath = suPath) }
-    }
-
-    fun checkUpdate() = viewModelScope.launch(Dispatchers.IO) {
-        _uiState.update { it.copy(isCheckingUpdate = true) }
-        val info = checkNewVersion()
-        _uiState.update { it.copy(newVersionInfo = info, isCheckingUpdate = false) }
     }
 }

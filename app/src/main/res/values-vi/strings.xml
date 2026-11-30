@@ -115,8 +115,6 @@
     <string name="about_app_desc">Giải pháp Kernel Root chỉ với một image kernel đã được tước bỏ, cung cấp khả năng mount module hệ thống và hooking chức năng Kernel.</string>
     <string name="success">Thành công</string>
     <string name="settings_clear_super_key_dialog">Bạn có thực sự muốn tiếp tục không?</string>
-    <string name="settings_check_update">Kiểm tra cập nhật</string>
-    <string name="settings_check_update_summary">Tự động kiểm tra cập nhật khi mở ứng dụng</string>
     <string name="home_install_unknown_summary">Bấm để cài đặt</string>
     <string name="kpatch_shadow_path_title">kpatch</string>
     <string name="home_kpatch_info_title">Thông tin</string>
@@ -170,7 +168,6 @@
     <string name="hide_apatch_manager_summary">Cài đặt proxy mới với ID gói ngẫu nhiên và nhãn ứng dụng tùy chỉnh</string>
     <string name="enable_web_debugging">Bật gỡ lỗi WebView</string>
     <string name="enable_web_debugging_summary">Có thể được sử dụng để gỡ lỗi WebUI, Vui lòng chỉ bật khi cần.</string>
-    <string name="home_new_apatch_found">Phiên bản mới %s đã có sẵn, hãy nhấp để nâng cấp.</string>
     <string name="settings_night_mode_follow_sys">Theo chủ đề tối của hệ thống</string>
     <string name="settings_night_theme_enabled">Bật chủ đề tối</string>
     <string name="blue_theme">Chủ đề màu xanh</string>

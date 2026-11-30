@@ -104,8 +104,6 @@
     <string name="settings_global_namespace_mode">Global නාම අවකාශයේ Mode</string>
     <string name="settings_clear_super_key_dialog">ඇත්තටම ඉදිරියට යාමට අවශ්‍යද?</string>
     <string name="settings_global_namespace_mode_summary">සියලුම root සැසි ගෝලීය මවුන්ට් නාම අවකාශය භාවිතා කරයි</string>
-    <string name="settings_check_update">අප්ඩේට් චෙක් කරන්න</string>
-    <string name="settings_check_update_summary">යෙදුම open කිරීමේදී Update සඳහා ස්වයංක්‍රීයව පරීක්ෂා කරන්න</string>
     <string name="patch_select_bootimg_btn">Boot කරන්න තෝරන්න</string>
     <string name="patch_embed_kpm_btn">KPM යොදන්න</string>
     <string name="patch_start_patch_btn">&quot;යං &quot;</string>
@@ -158,7 +156,6 @@
     <string name="hide_apatch_dialog_summary">මෙය භාවිතා කරන නව යෙදුම් ලේබලය ලෙස භාවිතා කරනු ඇත</string>
     <string name="hide_apatch_manager_failure">හංගන්න බෑ වගේනේ, කරුණාකර අවුල වාර්තා කරන්න!</string>
     <string name="setting_reset_su_path">Su patch රීසෙට් කරන්න</string>
-    <string name="home_new_apatch_found">නව අනුවාදයක් තිබේ: %s, උත්ශ්‍රේණියට ඔබන්න</string>
     <string name="kpm_control_dialog_content">ඉන්පුට් control parameters:</string>
     <string name="kpm_control_ok">වැඩේ ගොඩ ලොක්කා!</string>
     <string name="kpm_control_failed">වැඩේ කෙලවුනා!</string>

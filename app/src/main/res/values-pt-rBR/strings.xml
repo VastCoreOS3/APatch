@@ -136,8 +136,6 @@
     <string name="setting_reset_su_new_path">Novo caminho completo</string>
     <string name="success">Sucesso</string>
     <string name="setting_reset_su_path">Redefinir caminho su</string>
-    <string name="settings_check_update_summary">Verifique automaticamente se há atualizações ao abrir o app</string>
-    <string name="settings_check_update">Verificar por atualizações</string>
     <string name="mode_select_page_install_inactive_slot">Instalar no slot inativo (Após o OTA)</string>
     <string name="mode_select_page_install_inactive_slot_warning">Seu dispositivo será **FORÇADO** a inicializar no slot inativo atual após uma reinicialização!
 \nSó use esta opção após a conclusão do OTA.
@@ -150,7 +148,6 @@
     <string name="apm_webui_open">Abrir</string>
     <string name="enable_web_debugging">Ativar depuração do WebView</string>
     <string name="enable_web_debugging_summary">Pode ser usado para depurar o WebUI. Por favor, ative somente quando necessário.</string>
-    <string name="home_new_apatch_found">Nova versão %s está disponível, clique para atualizar.</string>
     <string name="patch_mode_install_to_next_slot">Modo: Instalar no slot inativo (Após o OTA)</string>
     <string name="home_device_info">Dispositivo</string>
     <string name="home_dialog_uninstall_ap_only">Desinstalar AndroidPatch</string>

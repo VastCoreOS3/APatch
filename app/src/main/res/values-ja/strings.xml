@@ -124,10 +124,8 @@
     <string name="patch_item_kpimg_comile_time">時間:</string>
     <string name="patch_item_kpimg_config">構成:</string>
     <string name="patch_item_extra_kpm_license">ライセンス:</string>
-    <string name="settings_check_update">アップデートを確認</string>
     <string name="hide_apatch_manager_summary">ランダムなパッケージIDとカスタムアプリラベルでプロキシアプリをインストールする</string>
     <string name="hide_apatch_manager">APatchマネージャーを隠す</string>
-    <string name="settings_check_update_summary">アプリを開いたときに自動でアップデートを確認する</string>
     <string name="kpm_install">インストール</string>
     <string name="kpm_embed">埋め込む</string>
     <string name="hide_apatch_manager_failure">アプリを隠すことに失敗しました。バグを報告してください</string>
@@ -147,7 +145,6 @@
     <string name="hide_apatch_dialog_new_manager_name">新しいマネージャー名</string>
     <string name="setting_reset_su_new_path">新しいフルパス</string>
     <string name="enable_web_debugging">WebView デバッグを有効</string>
-    <string name="home_new_apatch_found">新バージョンが利用可能です: %s タップしてアップデート</string>
     <string name="mode_select_page_title">インストール</string>
     <string name="enable_web_debugging_summary">Web UI のデバッグに使用できます。必要な場合のみ有効にしてください。</string>
     <string name="mode_select_page_patch_and_install">パッチをしてインストール</string>

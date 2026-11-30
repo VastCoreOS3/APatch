@@ -1,11 +1,6 @@
 package me.bmax.apatch.ui.page.home
 
 import android.widget.Toast
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -60,7 +53,6 @@ import me.bmax.apatch.R
 import me.bmax.apatch.apApp
 import me.bmax.apatch.ui.LocalModuleCounts
 import me.bmax.apatch.ui.component.WarningCard
-import me.bmax.apatch.ui.component.dialog.rememberConfirmDialog
 import me.bmax.apatch.ui.component.dialog.rememberRebootAction
 import me.bmax.apatch.ui.navigation.LocalNavigator
 import me.bmax.apatch.ui.navigation.Navigator
@@ -69,7 +61,6 @@ import me.bmax.apatch.ui.theme.getAppBarColor
 import me.bmax.apatch.ui.theme.rememberBlurBackdrop
 import me.bmax.apatch.ui.theme.withBackdrop
 import me.bmax.apatch.util.RebootMode
-import me.bmax.apatch.util.Version.getManagerVersion
 import me.bmax.apatch.util.installJailbreak
 import me.bmax.apatch.util.migrateStockBootBackup
 import top.yukonga.miuix.kmp.basic.Card
@@ -102,8 +93,6 @@ fun HomeScreen(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val checkUpdate = rememberCheckUpdate()
-
     val counts = LocalModuleCounts.current
 
     LaunchedEffect(Unit) {
@@ -119,12 +108,6 @@ fun HomeScreen(
                 counts.kpmCount = kpm
                 counts.suCount = su
             }
-    }
-
-    LaunchedEffect(isCurrentPage, checkUpdate) {
-        if (isCurrentPage && checkUpdate) {
-            viewModel.checkUpdate()
-        }
     }
 
     Scaffold(
@@ -182,9 +165,6 @@ fun HomeScreen(
                     )
                     if (!uiState.isJailbreak && uiState.kpState != APApplication.State.UNKNOWN_STATE && uiState.apState != APApplication.State.ANDROIDPATCH_INSTALLED) {
                         AStatusCard(uiState.apState)
-                    }
-                    if (checkUpdate) {
-                        UpdateCard(uiState)
                     }
                     InfoCard(uiState)
                 }
@@ -399,53 +379,4 @@ private fun InfoCard(state: HomeUiState) {
             )
         }
     }
-}
-
-@Composable
-fun UpdateCard(state: HomeUiState) {
-    val newVersion = state.newVersionInfo
-    val uriHandler = LocalUriHandler.current
-    val currentCode = remember { getManagerVersion().second }
-
-    newVersion?.let { info ->
-        AnimatedVisibility(
-            visible = info.versionCode > currentCode,
-            enter = fadeIn() + expandVertically(),
-            exit = shrinkVertically() + fadeOut()
-        ) {
-            val updateDialog =
-                rememberConfirmDialog(onConfirm = { uriHandler.openUri(info.downloadUrl) })
-            val changelogTitle = stringResource(id = R.string.apm_changelog)
-            val updateText = stringResource(id = R.string.apm_update)
-
-            WarningCard(
-                message = stringResource(id = R.string.home_new_apatch_found).format(info.versionCode),
-                onClick = {
-                    if (info.changelog.isEmpty()) {
-                        uriHandler.openUri(info.downloadUrl)
-                    } else {
-                        updateDialog.showConfirm(
-                            title = changelogTitle,
-                            content = info.changelog,
-                            markdown = true,
-                            confirm = updateText
-                        )
-                    }
-                }
-            )
-        }
-    }
-}
-
-@Composable
-internal fun rememberCheckUpdate(): Boolean {
-    val prefs = APApplication.sharedPreferences
-    val enabled by produceState(initialValue = prefs.getBoolean("check_update", true)) {
-        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, key ->
-            if (key == "check_update") value = p.getBoolean(key, true)
-        }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        awaitDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-    }
-    return enabled
 }

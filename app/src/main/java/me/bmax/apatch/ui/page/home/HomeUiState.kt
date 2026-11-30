@@ -2,7 +2,6 @@ package me.bmax.apatch.ui.page.home
 
 import androidx.compose.runtime.Immutable
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.util.LatestVersionInfo
 
 @Immutable
 data class HomeUiState(
@@ -18,9 +17,6 @@ data class HomeUiState(
     val apmCount: Int = 0,
     val kpmCount: Int = 0,
     val suCount: Int = 0,
-
-    val isCheckingUpdate: Boolean = false,
-    val newVersionInfo: LatestVersionInfo? = null,
 
     val isJailbreak: Boolean = false,
 

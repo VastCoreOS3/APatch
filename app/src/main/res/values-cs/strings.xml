@@ -34,7 +34,6 @@
     <string name="settings_clear_super_key_dialog">Opravdu chcete pokračovat?</string>
     <string name="patch_item_new_extra_kpm">Vložit nový</string>
     <string name="purple_theme">Fialové</string>
-    <string name="settings_check_update">Zkontrolovat aktualizace</string>
     <string name="patch_item_kpimg_version">Verze:</string>
     <string name="patch_item_kpimg_comile_time">Čas:</string>
     <string name="patch_item_kpimg_config">Konfigurace:</string>
@@ -49,7 +48,6 @@
     <string name="apatch_version">Verze: %s</string>
     <string name="apatch_version_update">Verze: %1$s -&gt; %2$s</string>
     <string name="patch_item_bootimg_dev">zařízení:</string>
-    <string name="settings_check_update_summary">Automaticky kontrolovat aktualizace při otevření aplikace</string>
     <string name="save_log">Uložit protokoly</string>
     <string name="log_saved">Protokoly uloženy</string>
     <string name="super_key">SuperKlíč</string>
@@ -151,7 +149,6 @@
     <string name="patch_item_kpimg">kpimg</string>
     <string name="home_more_menu_about">O projektu</string>
     <string name="patch_item_bootimg">bootimg</string>
-    <string name="home_new_apatch_found">Je k dispozici nová verze: %s, kliknutím aktualizovat.</string>
     <string name="mode_select_page_select_file">Vybrat a záplatovat bootovací obraz</string>
     <string name="kpm_control_dialog_title">Ovládání KPModulu</string>
     <string name="mode_select_page_patch_and_install">Záplatovat a nainstalovat</string>

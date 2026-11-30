@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import me.bmax.apatch.apApp
 
 @SuppressLint("Range")
 fun download(
@@ -51,39 +50,6 @@ fun download(
         .setMimeType("application/zip").setTitle(fileName).setDescription(description)
 
     downloadManager.enqueue(request)
-}
-
-fun checkNewVersion(): LatestVersionInfo {
-    val url = "https://api.github.com/repos/bmax121/APatch/releases/latest"
-    val defaultValue = LatestVersionInfo()
-    runCatching {
-        apApp.okhttpClient.newCall(okhttp3.Request.Builder().url(url).build()).execute()
-            .use { response ->
-                if (!response.isSuccessful) {
-                    return defaultValue
-                }
-                val body = response.body.string()
-
-                val json = org.json.JSONObject(body)
-                val changelog = json.optString("body")
-                val versionCode = json.getInt("name")
-
-                val assets = json.getJSONArray("assets")
-                for (i in 0 until assets.length()) {
-                    val asset = assets.getJSONObject(i)
-                    val name = asset.getString("name")
-                    if (!name.endsWith(".apk")) {
-                        continue
-                    }
-                    val downloadUrl = asset.getString("browser_download_url")
-
-                    return LatestVersionInfo(
-                        versionCode, downloadUrl, changelog
-                    )
-                }
-            }
-    }
-    return defaultValue
 }
 
 @Composable

@@ -34,8 +34,6 @@
     <string name="failure">Gagal</string>
     <string name="settings_global_namespace_mode">Mod ruang nama global</string>
     <string name="settings_clear_super_key_dialog">Adakah anda benar-benar mahu meneruskan?</string>
-    <string name="settings_check_update">Semak kemas kini</string>
-    <string name="settings_check_update_summary">Semak kemas kini secara automatik apabila membuka aplikasi</string>
     <string name="kpm_desc">Penerangan</string>
     <string name="patch_item_error">!!RALAT!!</string>
     <string name="patch_start_unpatch_btn">Menanggalkan tampalan</string>
@@ -128,7 +126,6 @@
     <string name="home_manager_version">Versi pengurus</string>
     <string name="home_more_menu_about">Perihal</string>
     <string name="home_more_menu_feedback_or_suggestion">Maklum balas atau cadangan</string>
-    <string name="home_new_apatch_found">Versi baharu %s tersedia, klik untuk menaik taraf.</string>
     <string name="home_selinux_status">Status SELinux</string>
     <string name="home_selinux_status_disabled">Dimatikan</string>
     <string name="home_selinux_status_enforcing">Menguatkuasa</string>

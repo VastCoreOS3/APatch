@@ -136,8 +136,6 @@
     <string name="setting_reset_su_new_path">Nueva ruta completa</string>
     <string name="failure">Fallido</string>
     <string name="kpm_add_kpm">Añadir KPM</string>
-    <string name="settings_check_update_summary">Buscar actualizaciones automáticamente al abrir la aplicación</string>
-    <string name="settings_check_update">Buscar actualizaciones</string>
     <string name="home_more_menu_feedback_or_suggestion">Comentarios o sugerencias</string>
     <string name="home_more_menu_about">Acerca de</string>
     <string name="mode_select_page_install_inactive_slot">Instalar en la partición («slot») inactiva (tras una actualización OTA)</string>
@@ -156,7 +154,6 @@
     <string name="apm_webui_open">Abrir</string>
     <string name="enable_web_debugging_summary">Se puede utilizar para depurar WebUI, actívalo solo si se necesita de verdad.</string>
     <string name="patch_mode_install_to_next_slot">Modo: Instalar en el «slot» inactivo (tras OTA)</string>
-    <string name="home_new_apatch_found">Nueva versión disponible: %s, toca para actualizar.</string>
     <string name="settings_use_system_color_theme">Utilizar colores del sistema</string>
     <string name="kpm_control_dialog_title">Control de KPModule</string>
     <string name="settings_use_system_color_theme_summary">Utiliza un esquema de colores generado por el sistema basado en el fondo de pantalla actual</string>

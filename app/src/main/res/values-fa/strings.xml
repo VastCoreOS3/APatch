@@ -10,7 +10,6 @@
     <string name="system_default">تنظیمات پیشفرض سیستم</string>
     <string name="settings_global_namespace_mode">حالت نام جهانی</string>
     <string name="settings_clear_super_key_dialog">آیا واقعا میخواهید ادامه دهید؟</string>
-    <string name="settings_check_update">برسی نسخه به روز</string>
     <string name="home_click_to_learn_apatch">با ویژگی های APatch و نحو استفاده آن آشنا شوید</string>
     <string name="home_learn_apatch">با APatch آشنا شو</string>
     <string name="send_log">ارسال گزارشات</string>
@@ -25,7 +24,6 @@
     <string name="kernel_patch">پچ کردن کرنل</string>
     <string name="reboot_bootloader">راه اندازی به بوتلودر</string>
     <string name="android_patch">پچ کردن اندروید</string>
-    <string name="settings_check_update_summary">هنگام باز کردن برنامه، به طور خودکار نسخه به روز را برسی کن</string>
     <string name="home_not_installed">نصب نشده</string>
     <string name="home_need_update">نسخه جدید موجود است</string>
     <string name="log_saved">گزارشات ذخیره شد</string>
@@ -169,7 +167,6 @@
     <string name="apm_webui_open">باز کردن</string>
     <string name="apm_action">اجرا</string>
     <string name="mode_select_page_select_file">یک نمونه بوت را برای وصله کردن انتخاب کنید</string>
-    <string name="home_new_apatch_found">نسخه جدید %s در دسترس است، برای بروزرسانی کلیک کنید.</string>
     <string name="home_more_menu_about">درباره</string>
     <string name="kpm_control_paramters">پارامتر ها</string>
     <string name="kpm_control_ok">عملیات موفق بود!</string>

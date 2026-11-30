@@ -29,8 +29,6 @@
     <string name="success">Menestys</string>
     <string name="settings_global_namespace_mode_summary">Kaikki juuriistunnot käyttävät yleisesti pätevää liitosnimiavaruutta</string>
     <string name="settings_clear_super_key_dialog">Haluatko todella edetä?</string>
-    <string name="settings_check_update">Tarkista päivityksen varalta</string>
-    <string name="settings_check_update_summary">Tarkista päivitysten varalta automaattisesti sovelluksen avaamisen yhteydessä</string>
     <string name="home_learn_apatch">Opettele APatch</string>
     <string name="home_click_to_learn_apatch">Tutustu APatchin ominaisuuksiin ja sen käyttöön</string>
     <string name="about_source_code">&lt;p&gt;Tarkastele lähdekoodia %1$s&lt;p/&gt;Liity %2$s-kanavallemme&lt;p/&gt;Liity %3$s-ryhmäämme:ssa</string>
@@ -155,7 +153,6 @@
     <string name="apm_webui_open">Avaa</string>
     <string name="apm_action">Toiminta</string>
     <string name="enable_web_debugging_summary">Voidaan käyttää WebUI-viankorjaukseen. Ota käyttöön vain tarvittaessa.</string>
-    <string name="home_new_apatch_found">Uusi versio %s on saatavilla, päivitä napsauttamalla.</string>
     <string name="mode_select_page_title">Asenna</string>
     <string name="mode_select_page_patch_and_install">Korjaa ja asenna</string>
     <string name="mode_select_page_select_file">Valitse korjattava käynnistyskuva</string>

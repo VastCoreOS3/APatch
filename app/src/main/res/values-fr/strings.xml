@@ -137,15 +137,12 @@
     <string name="patch_item_existed_extra_kpm">Existait</string>
     <string name="mode_select_page_select_file">Sélectionner une image boot à patcher</string>
     <string name="mode_select_page_patch_and_install">Patcher et installer</string>
-    <string name="settings_check_update">Vérifier les mises à jour</string>
-    <string name="settings_check_update_summary">"Vérifier automatiquement les mises à jour à l\'ouverture de l\'application"</string>
     <string name="home_more_menu_about">À propos</string>
     <string name="home_install_unknown_summary">Cliquer pour installer</string>
     <string name="home_device_info">Appareil</string>
     <string name="home_system_version">Version du système</string>
     <string name="home_kpatch_version">Version de KernelPatch</string>
     <string name="enable_web_debugging_summary">"Peut être utilisé pour déboguer l\'interface web, n\'activer cette option qu\'en cas de besoin."</string>
-    <string name="home_new_apatch_found">Nouvelle version disponible : %s, Cliquer pour mettre à jour.</string>
     <string name="home_dialog_uninstall_title">Désinstaller</string>
     <string name="home_dialog_uninstall_ap_only">Supprimer AndroidPatch</string>
     <string name="home_dialog_uninstall_all">Désinstaller complètement</string>

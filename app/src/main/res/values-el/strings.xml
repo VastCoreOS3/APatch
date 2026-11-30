@@ -91,8 +91,6 @@
     <string name="success">Επιτυχία</string>
     <string name="failure">Αποτυχία</string>
     <string name="settings_clear_super_key_dialog">Θέλετε πραγματικά να προχωρήσετε?</string>
-    <string name="settings_check_update">Έλεγχος για ενημερώσεις</string>
-    <string name="settings_check_update_summary">Αυτόματος έλεγχος για ενημερώσεις κατά το άνοιγμα της εφαρμογής</string>
     <string name="save_log">Αποθήκευση αρχείων καταγραφής</string>
     <string name="deep_purple_theme">Βαθύ μώβ</string>
     <string name="green_theme">Πράσινο</string>
@@ -138,7 +136,6 @@
     <string name="enable_web_debugging">Ενεργοποίηση εντοπισμού σφαλμάτων WebView</string>
     <string name="mode_select_page_patch_and_install">Επιδιόρθωση και Εγκατάσταση</string>
     <string name="mode_select_page_select_file">Επιλογή εικόνας boot για επιδιόρθωση</string>
-    <string name="home_new_apatch_found">Νέα έκδοση %s είναι διαθέσιμη, κλικ για αναβάθμιση.</string>
     <string name="mode_select_page_title">Εγκατάσταση</string>
     <string name="kpatch_shadow_path_title">kpatch</string>
     <string name="patch_item_kpimg_comile_time">Ώρα:</string>

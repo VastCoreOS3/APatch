@@ -109,8 +109,6 @@
     <string name="patch_item_kernel">เคอเนล</string>
     <string name="patch_mode_install_to_next_slot">โหมด: ติดตั้งในช่องถัดไป (หลังจาก OTA)</string>
     <string name="settings_clear_super_key_dialog">คุณต้องการดำเนินการต่อหรือไม่?</string>
-    <string name="settings_check_update_summary">ตรวจสอบการอัปเดตโดยอัตโนมัติเมื่อเปิดแอป</string>
-    <string name="settings_check_update">ตรวจสอบการอัพเดท</string>
     <string name="home_install_unknown_summary">คลิกเพื่อติดตั้ง</string>
     <string name="kpatch_version_update">เวอร์ชั่น: %1$s -&gt; %2$s</string>
     <string name="kpatch_shadow_path_title">แพทซ์ เคอเนล</string>
@@ -154,7 +152,6 @@
     <string name="hide_apatch_manager_summary">ติดตั้งแอปผู้จัดการใหม่ด้วยรหัสแพ็กเกจสุ่มและป้ายชื่อแอปที่กำหนดเอง</string>
     <string name="mode_select_page_title">ติดตั้ง</string>
     <string name="mode_select_page_patch_and_install">ยืนยันและติดตั้ง</string>
-    <string name="home_new_apatch_found">มีเวอร์ชันใหม่ %s แล้ว คลิกเพื่ออัปเกรด</string>
     <string name="about_powered_by">ปฎิบัติการโดย %1$s</string>
     <string name="patch_item_kpimg">เคพิงค์</string>
     <string name="patch_item_existed_extra_kpm">มีอยู่</string>

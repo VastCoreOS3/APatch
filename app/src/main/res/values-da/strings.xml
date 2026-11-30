@@ -10,7 +10,6 @@
     <string name="home_ap_cando_install">Installer</string>
     <string name="save_log">Gem log</string>
     <string name="settings_app_language">Sprog</string>
-    <string name="settings_check_update_summary">Check automatisk for opdateringer ved start af appen</string>
     <string name="safe_mode">Sikker modus</string>
     <string name="home_install_unknown_summary">Klik for at installere</string>
     <string name="home_working">Arbejder 😋</string>
@@ -24,7 +23,6 @@
     <string name="settings">Indstillinger</string>
     <string name="reboot">Genstart</string>
     <string name="about">Om</string>
-    <string name="settings_check_update">Check opdatering</string>
     <string name="about_app_desc">Kernel root-løsning med kun et slanket kernel-image, der giver mulighed for at montere systemmoduler og hooke kernelfunktioner.</string>
     <string name="about_app_version">Version %1$s</string>
     <string name="about_github" translatable="false">GitHub</string>
@@ -99,7 +97,6 @@
     <string name="home_manager_version">Manager-version</string>
     <string name="home_more_menu_about">Om</string>
     <string name="home_more_menu_feedback_or_suggestion">Feedback eller forslag</string>
-    <string name="home_new_apatch_found">Ny version %s er tilgængelig. Klik for at opgradere.</string>
     <string name="home_patch_set_key_desc">Eneste adgangsoplysning for KernelPatch</string>
     <string name="home_selinux_status">SELinux-status</string>
     <string name="home_selinux_status_disabled">Deaktiveret</string>

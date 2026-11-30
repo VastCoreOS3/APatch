@@ -94,7 +94,6 @@
     <string name="home_more_menu_about">Acerca de</string>
     <string name="home_more_menu_feedback_or_suggestion">Comentarios ou suxestións</string>
     <string name="home_need_update">Hai unha nova versión dispoñible</string>
-    <string name="home_new_apatch_found">Hai unha nova versión %s dispoñible, preme para actualizar.</string>
     <string name="home_not_installed">Non instalado</string>
     <string name="home_patch_next_step">Seguinte paso</string>
     <string name="home_patch_set_key_desc">Única credencial para KernelPatch</string>
@@ -193,8 +192,6 @@
     <string name="send_log">Enviar os rexistros</string>
     <string name="setting_reset_su_new_path">Nova ruta completa</string>
     <string name="setting_reset_su_path">Restablecer a ruta de su</string>
-    <string name="settings_check_update">Comprobar actualizacións</string>
-    <string name="settings_check_update_summary">Comproba automaticamente se hai actualizacións ao abrir a aplicación</string>
     <string name="settings_clear_super_key_dialog">Seguro que queres continuar?</string>
     <string name="settings_custom_color_theme">Tema de cor</string>
     <string name="settings_global_namespace_mode">Modo de espazo de nomes global</string>

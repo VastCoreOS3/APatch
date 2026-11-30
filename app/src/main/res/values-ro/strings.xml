@@ -96,8 +96,6 @@
     <string name="success">Succes</string>
     <string name="failure">Eșec</string>
     <string name="settings_clear_super_key_dialog">Ești sigur ca vrei să continui?</string>
-    <string name="settings_check_update">Verifică pentru actualizări</string>
-    <string name="settings_check_update_summary">Verificare automată a actualizarilor la deschiderea aplicației</string>
     <string name="home_install_unknown_summary">Click pentru instalare</string>
     <string name="kpatch_version_update">Versiune: %1$s -&gt; %2$s</string>
     <string name="home_kpatch_info_title">Informații</string>
@@ -133,7 +131,6 @@
     <string name="hide_apatch_manager">Ascunde APatch Manager</string>
     <string name="hide_apatch_manager_summary">Instalați o nouă aplicație de proxy cu un ID aleatoriu și o etichetă personalizată a aplicației</string>
     <string name="enable_web_debugging_summary">Poate fi folosit pentru a depana WebUI. Vă rugăm să activați numai când aveți nevoie.</string>
-    <string name="home_new_apatch_found">Versiune noua disponibila: %s, apasă pentru a actualiza.</string>
     <string name="mode_select_page_patch_and_install">Aplică Modificarea și instalează</string>
     <string name="mode_select_page_select_file">Selectați o imagine de pornire pentru modificare</string>
     <string name="mode_select_page_install_inactive_slot">Instalați în slot inactiv (după OTA)</string>

@@ -58,7 +58,6 @@ class SettingsViewModel(
                 sucompatEnabled = settingsRepo.getBoolean("sucompat_enabled", false),
                 selinuxHideEnabled = settingsRepo.getBoolean(SELINUX_HIDE_PREF, false),
                 enableWebDebugging = settingsRepo.getBoolean("enable_web_debugging", false),
-                checkUpdate = settingsRepo.getBoolean("check_update", true),
                 currentLanguageIndex = languagesValues.indexOf(tag).coerceAtLeast(0),
                 kernelVersionCode = getKernelVersionCode(),
                 isGki = isGkiKernel()
@@ -173,11 +172,6 @@ class SettingsViewModel(
     fun setWebDebugging(enabled: Boolean) {
         settingsRepo.setBoolean("enable_web_debugging", enabled)
         _uiState.update { it.copy(enableWebDebugging = enabled) }
-    }
-
-    fun setCheckUpdate(enabled: Boolean) {
-        settingsRepo.setBoolean("check_update", enabled)
-        _uiState.update { it.copy(checkUpdate = enabled) }
     }
 
     fun showDialog(dialogType: SettingDialogType) {

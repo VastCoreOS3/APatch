@@ -37,8 +37,6 @@
     <string name="settings_selinux_hide_warning_below_5_10">"This feature is only tested on kernel 5.10 and above and may be unstable on lower kernel versions."</string>
     <string name="settings_selinux_hide_warning_non_gki">"Non-GKI kernels carry a higher risk and may cause boot failure. Make sure your data is backed up."</string>
     <string name="settings_clear_super_key_dialog">Do you really want to proceed?</string>
-    <string name="settings_check_update">Check for updates</string>
-    <string name="settings_check_update_summary">Automatically check for updates when opening the app</string>
     <string name="settings_clean_cache">Clear cache</string>
     <string name="settings_clean_cache_summary">Delete cached files to free up storage</string>
     <string name="clear_cache_title">Clear Cache</string>
@@ -237,7 +235,6 @@
     <string name="apm_shortcut_permission_tip_xiaomi">Please enable "Create desktop shortcuts" permission for this app in Xiaomi settings.</string>
     <string name="apm_shortcut_permission_tip_oppo">Please enable "Desktop shortcut" permission for this app in OPPO settings.</string>
     <string name="apm_shortcut_permission_tip_default">If shortcut creation fails, please enable desktop shortcut permission for this app in system settings.</string>
-    <string name="home_new_apatch_found">New version %s is available, click to upgrade.</string>
     <string name="mode_select_page_title">Install</string>
     <string name="mode_select_page_patch_and_install">Patch and install</string>
     <string name="mode_select_page_select_file">Select a boot image to patch</string>

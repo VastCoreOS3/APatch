@@ -16,7 +16,6 @@ import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.runtime.Composable
@@ -141,17 +140,6 @@ fun SettingScreen(
                             onCheckedChange = { viewModel.setWebDebugging(it) }
                         )
                     }
-                    // Check Update
-                    SwitchItem(
-                        title = stringResource(R.string.settings_check_update),
-                        summary = stringResource(R.string.settings_check_update_summary),
-                        icon = Icons.Filled.Update,
-                        checked = uiState.checkUpdate,
-                        contentDescription = stringResource(R.string.settings_check_update_summary),
-                        onCheckedChange = { isChecked ->
-                            viewModel.setCheckUpdate(isChecked)
-                        }
-                    )
                     // Theme
                     ArrowItem(
                         title = stringResource(R.string.settings_theme),

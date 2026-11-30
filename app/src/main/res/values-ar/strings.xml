@@ -136,13 +136,10 @@
     <string name="success">ناجحة</string>
     <string name="failure">فشل</string>
     <string name="mode_select_page_title">تثبيت</string>
-    <string name="settings_check_update">تحقق للحصول على التحديثات</string>
-    <string name="settings_check_update_summary">التحقق تلقائيًا من وجود تحديثات عند فتح التطبيق</string>
     <string name="home_install_unknown_summary">اضغط للتثبيت</string>
     <string name="home_device_info">الجهاز</string>
     <string name="home_system_version">إصدار النظام</string>
     <string name="home_kpatch_version">إصدار KernelPatch</string>
-    <string name="home_new_apatch_found">إصدار جديد متوفر: %s، اضغط هنا للتحديث</string>
     <string name="mode_select_page_patch_and_install">تعديل و تثبيت</string>
     <string name="mode_select_page_select_file">اختر صورة تهميد لـAPatch</string>
     <string name="home_more_menu_feedback_or_suggestion">التعليقات أو الاقتراحات</string>

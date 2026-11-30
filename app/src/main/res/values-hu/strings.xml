@@ -125,8 +125,6 @@
     <string name="su_title">Szuperfelhasználó</string>
     <string name="success">Sikeres</string>
     <string name="failure">Hiba</string>
-    <string name="settings_check_update_summary">Frissítések automatikus keresése minden induláskor</string>
-    <string name="settings_check_update">Frissítés ellenőrzése</string>
     <string name="home_device_info">Eszköz</string>
     <string name="home_system_version">Rendszer verziója</string>
     <string name="kpm_control">Vezérlés</string>
@@ -177,7 +175,6 @@
     <string name="home_dialog_uninstall_title">Eltávolítás</string>
     <string name="home_more_menu_about">Rólunk</string>
     <string name="home_more_menu_feedback_or_suggestion">Visszajelzés vagy javaslat</string>
-    <string name="home_new_apatch_found">Új verzió (%s) érhető el, kattints a frissítéshez.</string>
     <string name="indigo_theme">Indigó</string>
     <string name="kpm_control_dialog_content">Vezérlési paraméterek megadása:</string>
     <string name="kpm_control_dialog_title">KPModule vezérlése</string>

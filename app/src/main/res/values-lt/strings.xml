@@ -87,7 +87,6 @@
     <string name="home_more_menu_about">Apie</string>
     <string name="home_more_menu_feedback_or_suggestion">Atsiliepimas arba pasiūlymas</string>
     <string name="home_need_update">Galima nauja versija</string>
-    <string name="home_new_apatch_found">Galima nauja %s versija, spustelėkite, kad atnaujintumėte.</string>
     <string name="home_not_installed">Neįdiegta</string>
     <string name="home_patch_next_step">Kitas žingsnis</string>
     <string name="home_patch_set_key_desc">Vienintelis KernelPatch prisijungimo raktas</string>
@@ -193,8 +192,6 @@
     <string name="setting_reset_su_new_path">Naujas pilnas kelias</string>
     <string name="setting_reset_su_path">Atstatyti su kelią</string>
     <string name="settings_app_language">Kalba</string>
-    <string name="settings_check_update">Tikrinti atnaujinimus</string>
-    <string name="settings_check_update_summary">Automatiškai tikrinti atnaujinimus atidarius programą</string>
     <string name="settings_clear_super_key_dialog">Ar tikrai norite tęsti?</string>
     <string name="settings_custom_color_theme">Spalvų tema</string>
     <string name="settings_global_namespace_mode">Visuotinės vardų srities režimas</string>
