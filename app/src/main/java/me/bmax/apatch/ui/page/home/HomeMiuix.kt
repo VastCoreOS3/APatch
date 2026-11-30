@@ -308,17 +308,6 @@ private fun InfoCard(state: HomeUiState) {
                     )
                 }
             )
-            InfoRow(
-                title = stringResource(R.string.home_kernel),
-                content = state.kernelVersion,
-                icon = {
-                    Icon(
-                        imageVector = Icons.Filled.Memory,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            )
             if (state.osVersion.isNotBlank()) {
                 InfoRow(
                     title = stringResource(R.string.home_os_version),
@@ -332,6 +321,17 @@ private fun InfoCard(state: HomeUiState) {
                     }
                 )
             }
+            InfoRow(
+                title = stringResource(R.string.home_kernel),
+                content = state.kernelVersion,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Memory,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            )
             InfoRow(
                 title = stringResource(R.string.home_android_version),
                 content = if (state.androidSecurityPatch.isBlank()) {
