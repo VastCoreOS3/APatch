@@ -308,7 +308,7 @@ fun rememberLoadingDialog(): LoadingDialogHandle {
     val visible = remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    if (visible.value) LoadingDialogMiuix()
+    if (visible.value) LoadingDialog()
 
     return remember {
         LoadingDialogHandleImpl(visible, coroutineScope)
@@ -331,7 +331,7 @@ private fun rememberConfirmDialog(
         }
     )
 
-    if (visible.value) ConfirmDialogMiuix(
+    if (visible.value) ConfirmDialog(
         handle.visuals,
         confirm = { coroutineScope.launch { resultChannel.send(ConfirmResult.Confirmed) } },
         dismiss = { coroutineScope.launch { resultChannel.send(ConfirmResult.Canceled) } }
@@ -479,7 +479,7 @@ fun rememberEditableDialog(
     val visible = rememberSaveable { mutableStateOf(false) }
 
     if (visible.value) {
-        EditableDialogMiuix(
+        EditableDialog(
             title = title,
             content = content,
             confirmText = confirmText,
