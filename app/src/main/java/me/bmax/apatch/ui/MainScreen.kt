@@ -27,8 +27,6 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold as Material3Scaffold
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.job
@@ -39,7 +37,6 @@ import me.bmax.apatch.ui.component.bottombar.BottomBar
 import me.bmax.apatch.ui.component.bottombar.BottomBarDestination
 import me.bmax.apatch.ui.component.bottombar.ModuleCounts
 import me.bmax.apatch.ui.component.bottombar.rememberAvailablePages
-import me.bmax.apatch.ui.component.snackbar.SwipeableSnackbarHostMaterial
 import me.bmax.apatch.ui.component.snackbar.rememberAppSnackbarHostState
 import me.bmax.apatch.ui.navigation.LocalNavigator
 import me.bmax.apatch.ui.page.apm.APModuleScreen
@@ -63,7 +60,6 @@ fun MainScreen() {
     val navigator = LocalNavigator.current
     val activity = LocalActivity.current as MainActivity
     val coroutineScope = rememberCoroutineScope()
-    val uiMode = LocalUiMode.current
 
     val availablePages = rememberAvailablePages()
 
@@ -177,22 +173,11 @@ fun MainScreen() {
             }
         }
 
-        when (uiMode) {
-            UiMode.Miuix -> Scaffold(
-                bottomBar = { BottomBar(backdrop) },
-                snackbarHost = { SnackbarHost(state = snackBarHostState.miuixState) },
-                content = pagerContent,
-            )
-
-            UiMode.Material -> Material3Scaffold(
-                bottomBar = { BottomBar(backdrop) },
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                snackbarHost = {
-                    SwipeableSnackbarHostMaterial(hostState = snackBarHostState.materialState)
-                },
-                content = pagerContent,
-            )
-        }
+        Scaffold(
+            bottomBar = { BottomBar(backdrop) },
+            snackbarHost = { SnackbarHost(state = snackBarHostState.miuixState) },
+            content = pagerContent,
+        )
     }
 }
 

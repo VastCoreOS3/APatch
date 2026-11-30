@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_os_version">OS 版本</string>
+    <string name="home_android_version">Android 版本</string>
+    <string name="home_android_version_with_patch">%1$s | Android 安全更新：%2$s</string>
+</resources>

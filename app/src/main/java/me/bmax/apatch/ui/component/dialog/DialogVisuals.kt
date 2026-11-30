@@ -46,7 +46,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowDialog
 
 @Composable
-internal fun LoadingDialogMiuix() {
+internal fun LoadingDialog() {
     Dialog(
         onDismissRequest = {},
         properties = DialogProperties(
@@ -70,7 +70,7 @@ internal fun LoadingDialogMiuix() {
 }
 
 @Composable
-internal fun ConfirmDialogMiuix(
+internal fun ConfirmDialog(
     visuals: ConfirmDialogVisuals,
     confirm: () -> Unit,
     dismiss: () -> Unit
@@ -85,7 +85,7 @@ internal fun ConfirmDialogMiuix(
                 content = {
                     visuals.content.let { content ->
                         if (visuals.isMarkdown) {
-                            MarkdownContentMiuix(content = visuals.content)
+                            MarkdownContent(content = visuals.content)
                         } else {
                             Text(
                                 text = visuals.content,
@@ -131,7 +131,7 @@ internal fun ConfirmDialogMiuix(
 }
 
 @Composable
-private fun MarkdownContentMiuix(content: String) {
+private fun MarkdownContent(content: String) {
     val contentColor = MiuixTheme.colorScheme.onBackground.toArgb()
 
     AndroidView(
@@ -160,7 +160,7 @@ private fun MarkdownContentMiuix(content: String) {
 }
 
 @Composable
-internal fun EditableDialogMiuix(
+internal fun EditableDialog(
     title: String,
     content: @Composable () -> Unit,
     confirmText: String?,

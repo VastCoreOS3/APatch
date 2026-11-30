@@ -8,7 +8,9 @@ import me.bmax.apatch.util.LatestVersionInfo
 data class HomeUiState(
     val deviceInfo: String = "",
     val kernelVersion: String = "",
+    val osVersion: String = "",
     val androidVersion: String = "",
+    val androidSecurityPatch: String = "",
     val fingerprint: String = "",
     val selinux: String = "",
     val suPath: String = "",

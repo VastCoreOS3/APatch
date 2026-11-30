@@ -1,10 +1,19 @@
 package me.bmax.apatch.ui.component.sliderpreference
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
+import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Slider
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 
 @Composable
 fun SliderPreference(
@@ -21,33 +30,40 @@ fun SliderPreference(
     onClick: (() -> Unit)? = null,
     holdDownState: Boolean = false,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> SliderPreferenceMiuix(
-            title = title,
-            value = value,
-            onValueChangeFinished = onValueChangeFinished,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            valueRange = valueRange,
-            keyPoints = keyPoints,
-            magnetThreshold = magnetThreshold,
-            valueTextFormatter = valueTextFormatter,
-            onClick = onClick,
-            holdDownState = holdDownState,
-        )
-        UiMode.Material -> SliderPreferenceMaterial(
-            title = title,
-            value = value,
-            onValueChangeFinished = onValueChangeFinished,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            valueRange = valueRange,
-            keyPoints = keyPoints,
-            magnetThreshold = magnetThreshold,
-            valueTextFormatter = valueTextFormatter,
-            onClick = onClick,
-        )
-    }
+    var sliderValue by remember(value) { mutableFloatStateOf(value) }
+
+    ArrowPreference(
+        modifier = modifier,
+        title = title,
+        summary = summary,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    contentDescription = title,
+                    modifier = Modifier.padding(end = 6.dp),
+                    tint = colorScheme.onBackground
+                )
+            }
+        },
+        endActions = {
+            Text(
+                text = valueTextFormatter(value),
+                color = colorScheme.onSurfaceVariantActions
+            )
+        },
+        onClick = onClick,
+        holdDownState = holdDownState,
+        bottomAction = {
+            Slider(
+                value = sliderValue,
+                onValueChange = { sliderValue = it },
+                onValueChangeFinished = { onValueChangeFinished(sliderValue) },
+                valueRange = valueRange,
+                showKeyPoints = keyPoints.isNotEmpty(),
+                keyPoints = keyPoints,
+                magnetThreshold = magnetThreshold
+            )
+        }
+    )
 }

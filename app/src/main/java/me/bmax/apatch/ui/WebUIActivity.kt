@@ -27,7 +27,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,8 +52,7 @@ import me.bmax.apatch.ui.component.loadingindicator.LoadingIndicator
 import me.bmax.apatch.ui.theme.APatchAppTheme
 import me.bmax.apatch.ui.theme.readAppThemeSettings
 import me.bmax.apatch.ui.webui.AppIconUtil
-import me.bmax.apatch.ui.webui.HandleWebUIEventMaterial
-import me.bmax.apatch.ui.webui.HandleWebUIEventMiuix
+import me.bmax.apatch.ui.webui.HandleWebUIEvent
 import me.bmax.apatch.ui.webui.Insets
 import me.bmax.apatch.ui.webui.SuFilePathHandler
 import me.bmax.apatch.ui.webui.WebUIEvent
@@ -112,10 +110,7 @@ class WebUIActivity : ComponentActivity() {
             }
 
             APatchAppTheme(settings) {
-                val background = when (LocalUiMode.current) {
-                    UiMode.Miuix -> MiuixTheme.colorScheme.background
-                    UiMode.Material -> MaterialTheme.colorScheme.surfaceContainer
-                }
+                val background = MiuixTheme.colorScheme.background
                 Box(
                     modifier = Modifier.fillMaxSize().background(background)
                 ) {
@@ -128,20 +123,12 @@ class WebUIActivity : ComponentActivity() {
                         }
                     }
                 }
-                when (LocalUiMode.current) {
-                    UiMode.Miuix -> HandleWebUIEventMiuix(
-                        event = uiEvent,
-                        onAlertResult = ::dismissAlert,
-                        onConfirmResult = ::dismissConfirm,
-                        onPromptResult = ::dismissPrompt,
-                    )
-                    UiMode.Material -> HandleWebUIEventMaterial(
-                        event = uiEvent,
-                        onAlertResult = ::dismissAlert,
-                        onConfirmResult = ::dismissConfirm,
-                        onPromptResult = ::dismissPrompt,
-                    )
-                }
+                HandleWebUIEvent(
+                    event = uiEvent,
+                    onAlertResult = ::dismissAlert,
+                    onConfirmResult = ::dismissConfirm,
+                    onPromptResult = ::dismissPrompt,
+                )
 
                 val lifecycleOwner = LocalLifecycleOwner.current
                 DisposableEffect(lifecycleOwner) {

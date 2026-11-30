@@ -2,20 +2,22 @@ package me.bmax.apatch.ui.component.searchbar
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
+import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.InputField
+import top.yukonga.miuix.kmp.basic.SearchBar
 
 /**
- * Shared search bar that dispatches to the Miuix or Material3 implementation
- * based on the active UI mode. It manages its own expanded state and clears
- * the query when the bar collapses, keeping behavior identical across the
- * dual variants and all pages (SuperUser / APM / KPM).
+ * Shared search bar. It manages its own expanded state and clears the query when
+ * the bar collapses, keeping behavior identical across all pages
+ * (SuperUser / APM / KPM).
  *
  * @param query the current search text.
  * @param onQueryChange callback invoked when the text changes.
@@ -43,26 +45,22 @@ fun AppSearchBar(
         onExpandedChange(false)
     }
 
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> AppSearchBarMiuix(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = modifier,
-            onSearch = onSearch,
-            placeholder = placeholder,
-            expanded = expanded,
-            onExpandedChange = onExpandedChange,
-            content = content,
-        )
-        UiMode.Material -> AppSearchBarMaterial(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = modifier,
-            onSearch = onSearch,
-            placeholder = placeholder,
-            expanded = expanded,
-            onExpandedChange = onExpandedChange,
-            content = content,
-        )
-    }
+    SearchBar(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 4.dp),
+        inputField = {
+            InputField(
+                query = query,
+                onQueryChange = onQueryChange,
+                onSearch = { onSearch() },
+                expanded = expanded,
+                label = placeholder,
+                onExpandedChange = onExpandedChange,
+            )
+        },
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        content = content,
+    )
 }

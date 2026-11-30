@@ -23,7 +23,7 @@ import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.window.WindowDialog
 
 @Composable
-fun HandleWebUIEventMiuix(
+fun HandleWebUIEvent(
     event: WebUIEvent?,
     onAlertResult: () -> Unit,
     onConfirmResult: (Boolean) -> Unit,

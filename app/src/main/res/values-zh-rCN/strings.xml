@@ -342,9 +342,6 @@
     <string name="home_dialog_restore_image">还原原厂镜像</string>
     <string name="settings_theme">主题</string>
     <string name="settings_theme_summary">选择应用的主题模式</string>
-    <string name="settings_ui_mode">界面风格</string>
-    <string name="settings_ui_mode_miuix_summary">类似 HyperOS</string>
-    <string name="settings_ui_mode_material_summary">标准 Material Design 界面</string>
     <string name="settings_theme_mode_system">跟随系统</string>
     <string name="settings_theme_mode_light">浅色</string>
     <string name="settings_theme_mode_dark">深色</string>
@@ -352,11 +349,6 @@
     <string name="settings_theme_mode_monet_light">Monet（浅色）</string>
     <string name="settings_theme_mode_monet_dark">Monet（深色）</string>
     <string name="settings_key_color">强调色</string>
-    <string name="settings_palette_style">色板风格</string>
-    <string name="settings_color_spec">颜色规格</string>
-    <string name="settings_color_spec_2021">Material 3（2021）</string>
-    <string name="settings_color_spec_2025">Expressive（2025）</string>
-    <string name="settings_color_spec_only_2021">当前色板风格仅支持 Spec 2021</string>
     <string name="settings_key_color_default">默认</string>
     <string name="color_red">红色</string>
     <string name="color_green">绿色</string>

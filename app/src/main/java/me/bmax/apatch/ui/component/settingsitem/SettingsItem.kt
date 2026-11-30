@@ -1,10 +1,15 @@
 package me.bmax.apatch.ui.component.settingsitem
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import me.bmax.apatch.ui.LocalUiMode
-import me.bmax.apatch.ui.UiMode
+import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 
 @Composable
 fun ArrowItem(
@@ -16,26 +21,23 @@ fun ArrowItem(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> ArrowItemMiuix(
-            title = title,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onClick = onClick
-        )
-        UiMode.Material -> ArrowItemMaterial(
-            title = title,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onClick = onClick
-        )
-    }
+    ArrowPreference(
+        title = title,
+        modifier = modifier,
+        summary = summary,
+        enabled = enabled,
+        onClick = onClick,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    contentDescription = contentDescription,
+                    modifier = Modifier.padding(end = 6.dp),
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
+    )
 }
 
 @Composable
@@ -49,28 +51,24 @@ fun SwitchItem(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> SwitchItemMiuix(
-            title = title,
-            checked = checked,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
-        UiMode.Material -> SwitchItemMaterial(
-            title = title,
-            checked = checked,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
-    }
+    SwitchPreference(
+        title = title,
+        modifier = modifier,
+        summary = summary,
+        checked = checked,
+        enabled = enabled,
+        onCheckedChange = onCheckedChange,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    modifier = Modifier.padding(end = 6.dp),
+                    contentDescription = contentDescription,
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
+    )
 }
 
 @Composable
@@ -85,28 +83,23 @@ fun DropdownItem(
     enabled: Boolean = true,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
-    when (LocalUiMode.current) {
-        UiMode.Miuix -> DropdownItemMiuix(
-            title = title,
-            items = items,
-            selectedIndex = selectedIndex,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onSelectedIndexChange = onSelectedIndexChange
-        )
-        UiMode.Material -> DropdownItemMaterial(
-            title = title,
-            items = items,
-            selectedIndex = selectedIndex,
-            modifier = modifier,
-            summary = summary,
-            icon = icon,
-            contentDescription = contentDescription,
-            enabled = enabled,
-            onSelectedIndexChange = onSelectedIndexChange
-        )
-    }
+    WindowDropdownPreference(
+        title = title,
+        modifier = modifier,
+        summary = summary,
+        items = items,
+        selectedIndex = selectedIndex,
+        enabled = enabled,
+        onSelectedIndexChange = onSelectedIndexChange,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    modifier = Modifier.padding(end = 6.dp),
+                    contentDescription = contentDescription,
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
+    )
 }

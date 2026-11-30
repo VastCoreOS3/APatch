@@ -20,10 +20,12 @@ import me.bmax.apatch.data.repository.ApModuleRepositoryImpl
 import me.bmax.apatch.data.repository.KPModuleRepository
 import me.bmax.apatch.data.repository.KPModuleRepositoryImpl
 import me.bmax.apatch.util.checkNewVersion
+import me.bmax.apatch.util.getAndroidVersion
 import me.bmax.apatch.util.getDeviceInfo
 import me.bmax.apatch.util.getKernelRelease
+import me.bmax.apatch.util.getOsVersion
 import me.bmax.apatch.util.getSELinuxStatus
-import me.bmax.apatch.util.getSystemVersion
+import me.bmax.apatch.util.getSecurityPatch
 import me.bmax.apatch.util.isJailbreakMode
 
 class HomeViewModel(
@@ -38,7 +40,9 @@ class HomeViewModel(
             it.copy(
                 deviceInfo = getDeviceInfo(),
                 kernelVersion = getKernelRelease().orEmpty(),
-                androidVersion = getSystemVersion(),
+                osVersion = getOsVersion(),
+                androidVersion = getAndroidVersion(),
+                androidSecurityPatch = getSecurityPatch(),
                 fingerprint = Build.FINGERPRINT
             )
         }
