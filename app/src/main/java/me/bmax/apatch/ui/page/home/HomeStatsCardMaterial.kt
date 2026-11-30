@@ -1,7 +1,6 @@
 package me.bmax.apatch.ui.page.home
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -118,26 +117,12 @@ internal fun KStatusCardMaterial(
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = if (isJailbreak) stringResource(R.string.settings_jailbreak_mode)
-                        else stringResource(cardState.title),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    if (!isJailbreak) {
-                        cardState.badge?.let {
-                            LabelText(
-                                label = it,
-                                containerColor = contentColor.copy(alpha = 0.12f),
-                                contentColor = contentColor
-                            )
-                        }
-                    }
-                }
+                Text(
+                    text = if (isJailbreak) stringResource(R.string.settings_jailbreak_mode)
+                    else stringResource(cardState.title),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
                 Spacer(Modifier.height(4.dp))
                 if (isJailbreak) {
                     Text(
@@ -159,6 +144,16 @@ internal fun KStatusCardMaterial(
                             text = it,
                             style = MaterialTheme.typography.bodyMedium,
                             color = contentColor.copy(alpha = 0.8f)
+                        )
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                if (!isJailbreak) {
+                    cardState.badge?.let {
+                        LabelText(
+                            label = it,
+                            containerColor = contentColor.copy(alpha = 0.12f),
+                            contentColor = contentColor
                         )
                     }
                 }
