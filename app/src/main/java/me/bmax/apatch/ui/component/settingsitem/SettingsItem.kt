@@ -1,8 +1,15 @@
 package me.bmax.apatch.ui.component.settingsitem
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 
 @Composable
 fun ArrowItem(
@@ -14,14 +21,22 @@ fun ArrowItem(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    ArrowItemMiuix(
+    ArrowPreference(
         title = title,
         modifier = modifier,
         summary = summary,
-        icon = icon,
-        contentDescription = contentDescription,
         enabled = enabled,
-        onClick = onClick
+        onClick = onClick,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    contentDescription = contentDescription,
+                    modifier = Modifier.padding(end = 6.dp),
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
     )
 }
 
@@ -36,15 +51,23 @@ fun SwitchItem(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    SwitchItemMiuix(
+    SwitchPreference(
         title = title,
-        checked = checked,
         modifier = modifier,
         summary = summary,
-        icon = icon,
-        contentDescription = contentDescription,
+        checked = checked,
         enabled = enabled,
-        onCheckedChange = onCheckedChange
+        onCheckedChange = onCheckedChange,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    modifier = Modifier.padding(end = 6.dp),
+                    contentDescription = contentDescription,
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
     )
 }
 
@@ -60,15 +83,23 @@ fun DropdownItem(
     enabled: Boolean = true,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
-    DropdownItemMiuix(
+    WindowDropdownPreference(
         title = title,
-        items = items,
-        selectedIndex = selectedIndex,
         modifier = modifier,
         summary = summary,
-        icon = icon,
-        contentDescription = contentDescription,
+        items = items,
+        selectedIndex = selectedIndex,
         enabled = enabled,
-        onSelectedIndexChange = onSelectedIndexChange
+        onSelectedIndexChange = onSelectedIndexChange,
+        startAction = icon?.let {
+            {
+                Icon(
+                    imageVector = it,
+                    modifier = Modifier.padding(end = 6.dp),
+                    contentDescription = contentDescription,
+                    tint = colorScheme.onBackground
+                )
+            }
+        }
     )
 }
